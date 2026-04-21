@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limpieza — Casona Santa Rosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:#F8FAFC;color:#0F172A;}
+
+    /* TOP BAR */
+    .top-bar{background:#0F172A;padding:0 16px;position:sticky;top:0;z-index:100;}
+    .top-inner{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .top-logo{display:flex;align-items:center;gap:8px;}
+    .top-logo img{height:28px;filter:brightness(0)invert(1);opacity:.85;}
+    .top-logo span{color:white;font-size:13px;font-weight:600;display:none;}
+    .top-right{display:flex;align-items:center;gap:10px;}
+    .top-av{width:34px;height:34px;border-radius:50%;background:#FEF3C7;color:#92400E;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+    .top-name{color:white;font-size:13px;font-weight:500;}
+    .pill{background:#FEF3C7;color:#92400E;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+    .btn-salir{padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;font-size:13px;font-family:inherit;transition:.15s;}
+    .btn-salir:hover{background:rgba(255,255,255,.1);color:white;}
+
+    /* BODY */
+    .page{max-width:700px;margin:0 auto;padding:24px 16px 40px;}
+
+    /* SALUDO */
+    .greeting{margin-bottom:20px;}
+    .greeting h1{font-size:22px;font-weight:700;}
+    .greeting p{font-size:13px;color:#64748B;margin-top:4px;}
+
+    /* STATS */
+    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+    .scard{background:white;border:1px solid #E2E8F0;border-radius:12px;padding:14px 12px;text-align:center;}
+    .scard .val{font-size:26px;font-weight:700;margin-bottom:2px;}
+    .scard .lbl{font-size:11px;color:#94A3B8;font-weight:500;}
+    .amber{color:#D97706;} .green{color:#059669;} .red{color:#DC2626;} .gray{color:#64748B;}
+
+    /* FILTROS */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center;}
+    .flt{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid #E2E8F0;background:white;color:#64748B;font-family:inherit;transition:.15s;white-space:nowrap;}
+    .flt:hover{border-color:#94A3B8;}
+    .flt.on{background:#0F172A;color:white;border-color:#0F172A;}
+    .flt-refresh{margin-left:auto;padding:8px 14px;border-radius:8px;border:1.5px solid #E2E8F0;background:white;cursor:pointer;font-size:13px;font-family:inherit;color:#64748B;white-space:nowrap;}
+    .flt-refresh:hover{background:#F8FAFC;}
+
+    /* HABITACIONES */
+    .room-card{background:white;border:1px solid #E2E8F0;border-radius:12px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+    .room-bar{width:5px;min-height:50px;border-radius:4px;flex-shrink:0;align-self:stretch;}
+    .room-info{flex:1;min-width:0;}
+    .room-num{font-size:16px;font-weight:700;}
+    .room-sub{font-size:12.5px;color:#94A3B8;margin-top:2px;}
+    .room-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;margin-top:6px;}
+    .badge-limpieza{background:#FFFBEB;color:#92400E;}
+    .badge-disponible{background:#ECFDF5;color:#065F46;}
+    .badge-ocupada{background:#FEF2F2;color:#991B1B;}
+    .badge-mantenimiento{background:#F1F5F9;color:#475569;}
+    .room-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+    .btn-ok{padding:8px 14px;border-radius:8px;background:#059669;color:white;border:none;cursor:pointer;font-size:13px;font-family:inherit;font-weight:500;white-space:nowrap;}
+    .btn-ok:hover{background:#047857;}
+    .btn-warn{padding:8px 14px;border-radius:8px;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;cursor:pointer;font-size:13px;font-family:inherit;font-weight:500;white-space:nowrap;}
+    .btn-warn:hover{background:#FDE68A;}
+    .btn-out{padding:8px 14px;border-radius:8px;background:white;color:#64748B;border:1.5px solid #E2E8F0;cursor:pointer;font-size:13px;font-family:inherit;font-weight:500;white-space:nowrap;}
+    .btn-out:hover{background:#F8FAFC;}
+
+    /* VACÍO */
+    .empty{text-align:center;padding:60px 20px;color:#94A3B8;}
+    .empty .ico{font-size:44px;margin-bottom:12px;}
+    .empty p{font-size:14px;}
+
+    /* MODAL PROBLEMA */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;padding:16px;}
+    .modal-overlay.open{display:flex;}
+    .modal-box{background:white;border-radius:16px;padding:24px;width:100%;max-width:400px;}
+    .modal-box h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+    .modal-box p{font-size:13.5px;color:#64748B;margin-bottom:16px;}
+    .modal-box textarea{width:100%;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;min-height:80px;outline:none;}
+    .modal-box textarea:focus{border-color:#6366F1;}
+    .modal-btns{display:flex;gap:10px;margin-top:14px;justify-content:flex-end;}
+
+    /* RESPONSIVE */
+    @media(max-width:600px){
+      .stats-row{grid-template-columns:1fr 1fr;gap:8px;}
+      .scard .val{font-size:22px;}
+      .top-name{display:none;}
+      .room-card{flex-wrap:wrap;gap:10px;}
+      .room-acts{width:100%;justify-content:flex-start;}
+      .filters{gap:6px;}
+      .flt{padding:7px 11px;font-size:12px;}
+    }
+    @media(max-width:380px){
+      .stats-row{grid-template-columns:1fr 1fr;}
+      .pill{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-inner">
+      <div class="top-logo">
+        <img src="logo.png" alt="CSR" onerror="this.style.display='none';document.getElementById('logoTxt').style.display='block'">
+        <span id="logoTxt" style="display:none;">🏨 Casona Santa Rosa</span>
+      </div>
+      <div class="top-right">
+        <div class="top-av" id="topAv">L</div>
+        <span class="top-name" id="topName">Limpieza</span>
+        <span class="pill">Limpieza</span>
+        <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="page">
+
+    <!-- SALUDO -->
+    <div class="greeting">
+      <h1 id="g-saludo">Hola 👋</h1>
+      <p id="g-fecha"></p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row" id="statsRow">
+      <div class="scard"><div class="val amber">—</div><div class="lbl">En limpieza</div></div>
+      <div class="scard"><div class="val green">—</div><div class="lbl">Disponibles</div></div>
+      <div class="scard"><div class="val red">—</div><div class="lbl">Ocupadas</div></div>
+      <div class="scard"><div class="val gray">—</div><div class="lbl">Mantenimiento</div></div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters">
+      <button class="flt on" data-flt="limpieza" onclick="setFlt('limpieza',this)">🟡 En limpieza</button>
+      <button class="flt" data-flt="todas" onclick="setFlt('todas',this)">Todas</button>
+      <button class="flt" data-flt="disponible" onclick="setFlt('disponible',this)">🟢 Disponibles</button>
+      <button class="flt" data-flt="mantenimiento" onclick="setFlt('mantenimiento',this)">⚫ Mantenimiento</button>
+      <button class="flt-refresh" onclick="cargar()">↻ Actualizar</button>
+    </div>
+
+    <!-- LISTA -->
+    <div id="roomList"><div class="empty"><div class="ico">⏳</div><p>Cargando...</p></div></div>
+
+  </div>
+
+  <!-- MODAL REPORTAR PROBLEMA -->
+  <div class="modal-overlay" id="mProblema">
+    <div class="modal-box">
+      <h3>⚠️ Reportar problema</h3>
+      <p id="mProbTit">Habitación #—</p>
+      <textarea id="mProbNota" placeholder="Describe el problema (ej: ducha rota, falta bombillo...)"></textarea>
+      <div class="modal-btns">
+        <button class="btn-out" onclick="cerrarModalProblema()">Cancelar</button>
+        <button class="btn-warn" onclick="confirmarProblema()">Reportar</button>
+      </div>
+    </div>
+  </div>
+
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/db-adapter.js"></script>
+<script src="js/shared.js"></script>
+<script>
+  const yo = verificarSesion('limpieza');
+  if(yo){
+    document.getElementById('topName').textContent = yo.nombre;
+    document.getElementById('topAv').textContent = yo.nombre.charAt(0).toUpperCase();
+    mostrarSaludo(yo);
+  }
+
+  let allRooms = [], fltActual = 'limpieza', problemaHabId = null;
+
+  async function cargar() {
+    const {data} = await db.from('habitaciones').select('id,numero,tipo,estado,piso').order('numero');
+    allRooms = data || [];
+    actualizarStats();
+    render();
+  }
+
+  function actualizarStats() {
+    const c = {};
+    allRooms.forEach(h => c[h.estado] = (c[h.estado]||0)+1);
+    document.getElementById('statsRow').innerHTML = `
+      <div class="scard"><div class="val amber">${c.limpieza||0}</div><div class="lbl">En limpieza</div></div>
+      <div class="scard"><div class="val green">${c.disponible||0}</div><div class="lbl">Disponibles</div></div>
+      <div class="scard"><div class="val red">${c.ocupada||0}</div><div class="lbl">Ocupadas</div></div>
+      <div class="scard"><div class="val gray">${c.mantenimiento||0}</div><div class="lbl">Mantenimiento</div></div>`;
+  }
+
+  function setFlt(f, btn) {
+    fltActual = f;
+    document.querySelectorAll('.flt').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    render();
+  }
+
+  const colBar = {disponible:'#059669',ocupada:'#DC2626',limpieza:'#D97706',mantenimiento:'#94A3B8',bloqueada:'#64748B'};
+  const etBadge = {
+    disponible:'<span class="room-badge badge-disponible">● Disponible</span>',
+    ocupada:'<span class="room-badge badge-ocupada">● Ocupada</span>',
+    limpieza:'<span class="room-badge badge-limpieza">● En limpieza</span>',
+    mantenimiento:'<span class="room-badge badge-mantenimiento">● Mantenimiento</span>',
+  };
+
+  function render() {
+    const lista = fltActual === 'todas' ? allRooms : allRooms.filter(h => h.estado === fltActual);
+    const el = document.getElementById('roomList');
+    if (!lista.length) {
+      el.innerHTML = fltActual === 'limpieza'
+        ? '<div class="empty"><div class="ico">✅</div><p>¡Todo limpio! No hay habitaciones pendientes.</p></div>'
+        : '<div class="empty"><div class="ico">🔍</div><p>No hay habitaciones en este estado.</p></div>';
+      return;
+    }
+    el.innerHTML = lista.map(h => `
+      <div class="room-card">
+        <div class="room-bar" style="background:${colBar[h.estado]||'#ccc'};"></div>
+        <div class="room-info">
+          <div class="room-num">Habitación #${h.numero}</div>
+          <div class="room-sub">${cap(h.tipo)} · Piso ${h.piso||'-'}</div>
+          ${etBadge[h.estado]||''}
+        </div>
+        <div class="room-acts">
+          ${h.estado==='limpieza'
+            ? `<button class="btn-ok" onclick="marcarLista(${h.id})">✅ Lista</button>
+               <button class="btn-warn" onclick="abrirProblema(${h.id},'${h.numero}')">⚠️ Problema</button>`
+            : ''}
+          ${h.estado==='disponible'
+            ? `<button class="btn-out" onclick="poner(${h.id},'limpieza')">🧹 Iniciar limpieza</button>`
+            : ''}
+          ${h.estado==='mantenimiento'
+            ? `<button class="btn-ok" onclick="marcarLista(${h.id})">✅ Lista</button>`
+            : ''}
+        </div>
+      </div>`).join('');
+  }
+
+  async function marcarLista(id) {
+    await db.from('habitaciones').update({estado:'disponible'}).eq('id',id);
+    allRooms = allRooms.map(h => h.id===id ? {...h, estado:'disponible'} : h);
+    actualizarStats(); render();
+  }
+
+  async function poner(id, estado) {
+    await db.from('habitaciones').update({estado}).eq('id',id);
+    allRooms = allRooms.map(h => h.id===id ? {...h, estado} : h);
+    actualizarStats(); render();
+  }
+
+  function abrirProblema(id, num) {
+    problemaHabId = id;
+    document.getElementById('mProbTit').textContent = `Habitación #${num}`;
+    document.getElementById('mProbNota').value = '';
+    document.getElementById('mProblema').classList.add('open');
+    document.getElementById('mProbNota').focus();
+  }
+
+  function cerrarModalProblema() {
+    document.getElementById('mProblema').classList.remove('open');
+    problemaHabId = null;
+  }
+
+  async function confirmarProblema() {
+    const nota = document.getElementById('mProbNota').value.trim();
+    if (!nota) { document.getElementById('mProbNota').style.borderColor='#DC2626'; return; }
+    document.getElementById('mProbNota').style.borderColor='#E2E8F0';
+    await db.from('tareas_limpieza').insert({habitacion_id:problemaHabId,tipo:'mantenimiento',estado:'pendiente',prioridad:'alta',notas:nota});
+    await db.from('habitaciones').update({estado:'mantenimiento'}).eq('id',problemaHabId);
+    allRooms = allRooms.map(h => h.id===problemaHabId ? {...h, estado:'mantenimiento'} : h);
+    cerrarModalProblema();
+    actualizarStats(); render();
+  }
+
+  document.getElementById('mProblema').addEventListener('click', e => {
+    if (e.target === document.getElementById('mProblema')) cerrarModalProblema();
+  });
+
+  function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):'';}
+
+  cargar();
+  setInterval(cargar, 30000);
+</script>
+</body>
+</html>

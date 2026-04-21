@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Boutique Casona Santa Rosa — Chía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;color:#0F172A;background:white;-webkit-font-smoothing:antialiased;}
+    a{text-decoration:none;color:inherit;}
+    img{display:block;}
+    header{position:fixed;top:0;left:0;right:0;z-index:100;transition:all 0.3s;}
+    header.scrolled{background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid #E2E8F0;box-shadow:0 1px 8px rgba(0,0,0,0.06);}
+    .hdr{max-width:1100px;margin:0 auto;padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:68px;}
+    .logo-img{height:44px;width:auto;object-fit:contain;filter:brightness(0)invert(1);transition:filter 0.3s;}
+    header.scrolled .logo-img{filter:none;}
+    .hdr-nav{display:flex;align-items:center;gap:2px;}
+    .hdr-nav a{padding:7px 14px;border-radius:8px;font-size:13.5px;font-weight:500;transition:all 0.2s;}
+    .hdr-nav a{color:rgba(255,255,255,0.75);}
+    .hdr-nav a:hover{color:white;background:rgba(255,255,255,0.08);}
+    header.scrolled .hdr-nav a{color:#64748B;}
+    header.scrolled .hdr-nav a:hover{color:#0F172A;background:#F1F5F9;}
+    .hdr-btns{display:flex;gap:8px;}
+    .hdr-btn{padding:8px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all 0.2s;}
+    .btn-ghost-w{background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:white;}
+    .btn-ghost-w:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.55);}
+    .btn-solid-w{background:white;color:#0F172A;}
+    .btn-solid-w:hover{background:#F8FAFC;}
+    header.scrolled .btn-ghost-w{border-color:#CBD5E1;color:#0F172A;}
+    header.scrolled .btn-ghost-w:hover{background:#F1F5F9;}
+    header.scrolled .btn-solid-w{background:#0F172A;color:white;}
+    header.scrolled .btn-solid-w:hover{background:#1E293B;}
+    .hero{min-height:100vh;background:#0F172A;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 6% 72px;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(180,145,90,0.1) 0%,transparent 60%);}
+    .hero-inner{max-width:700px;position:relative;}
+    .hero-logo{height:72px;width:auto;margin:0 auto 28px;filter:brightness(0)invert(1);opacity:0.92;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:5px 16px;font-size:12px;font-weight:500;color:rgba(255,255,255,0.5);margin-bottom:22px;letter-spacing:0.5px;}
+    .hero h1{font-size:50px;font-weight:700;color:white;line-height:1.1;letter-spacing:-1px;margin-bottom:18px;}
+    .hero h1 em{color:rgba(200,165,90,0.85);font-style:normal;}
+    .hero p{font-size:17px;color:rgba(255,255,255,0.5);line-height:1.7;max-width:520px;margin:0 auto 36px;}
+    .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .cta-p{padding:13px 28px;background:white;color:#0F172A;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;}
+    .cta-p:hover{background:#F8FAFC;transform:translateY(-1px);}
+    .cta-s{padding:13px 28px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.75);border:1.5px solid rgba(255,255,255,0.12);border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.2s;}
+    .cta-s:hover{background:rgba(255,255,255,0.1);color:white;}
+    .hero-bar{display:flex;border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;max-width:480px;margin:56px auto 0;}
+    .hero-stat{flex:1;padding:18px 14px;text-align:center;border-right:1px solid rgba(255,255,255,0.07);}
+    .hero-stat:last-child{border-right:none;}
+    .hero-stat strong{display:block;font-size:22px;font-weight:700;color:white;}
+    .hero-stat span{display:block;font-size:11px;color:rgba(255,255,255,0.35);margin-top:2px;}
+    section{padding:88px 6%;}
+    .inner{max-width:1100px;margin:0 auto;}
+    .eyebrow{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#8B6914;margin-bottom:10px;}
+    .sec-title{font-size:36px;font-weight:700;letter-spacing:-0.5px;line-height:1.15;margin-bottom:14px;}
+    .sec-sub{font-size:16px;color:#64748B;line-height:1.7;max-width:530px;}
+    .about{background:#FAFAF8;}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px;}
+    .about-copy p{font-size:15px;color:#475569;line-height:1.8;margin-bottom:14px;}
+    .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+    .feat{background:white;border:1px solid #E2E8F0;border-radius:10px;padding:14px 15px;display:flex;align-items:flex-start;gap:11px;}
+    .feat-ico{font-size:20px;flex-shrink:0;}
+    .feat h4{font-size:13px;font-weight:600;margin-bottom:2px;}
+    .feat p{font-size:12px;color:#94A3B8;}
+    .about-visual{background:#0F172A;border-radius:18px;height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden;}
+    .about-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 40% 50%,rgba(180,145,90,0.08),transparent 65%);}
+    .about-logo{height:64px;filter:brightness(0)invert(1);opacity:0.7;position:relative;}
+    .about-visual p{color:rgba(255,255,255,0.3);font-size:13px;position:relative;}
+    .rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:44px;}
+    .rcard{background:white;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;}
+    .rcard:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,0.08);}
+    .rcard-body{padding:20px;}
+    .rcard-tipo{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#8B6914;margin-bottom:5px;}
+    .rcard-name{font-size:18px;font-weight:700;margin-bottom:6px;}
+    .rcard-desc{font-size:13px;color:#94A3B8;line-height:1.5;margin-bottom:14px;}
+    .rcard-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+    .tag{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:6px;padding:3px 10px;font-size:11.5px;color:#64748B;}
+    .rcard-footer{display:flex;align-items:center;justify-content:space-between;}
+    .rcard-price{font-size:22px;font-weight:700;color:#0F172A;}
+    .rcard-price small{font-size:12px;font-weight:400;color:#94A3B8;}
+    .rcard-status{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:500;}
+    .s-disp{background:#ECFDF5;color:#065F46;}
+    .r-btn{padding:10px 20px;background:#0F172A;color:white;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 0.15s;}
+    .r-btn:hover{background:#1E293B;}
+    .ameni-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px;}
+    .ameni{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:20px;text-align:center;}
+    .ameni-ico{font-size:28px;margin-bottom:10px;}
+    .ameni h4{font-size:14px;font-weight:600;margin-bottom:4px;}
+    .ameni p{font-size:12.5px;color:#94A3B8;}
+    .contact{background:#0F172A;}
+    .contact .eyebrow{color:rgba(180,145,90,0.85);}
+    .contact .sec-title{color:white;}
+    .contact .sec-sub{color:rgba(255,255,255,0.4);}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+    .ccard{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 22px;text-align:center;}
+    .ccard-ico{font-size:30px;margin-bottom:14px;}
+    .ccard h4{color:white;font-size:15px;font-weight:600;margin-bottom:8px;}
+    .ccard p{color:rgba(255,255,255,0.4);font-size:13.5px;line-height:1.65;}
+    .cta-strip{padding:72px 6%;text-align:center;}
+    .cta-strip h2{font-size:36px;font-weight:700;letter-spacing:-0.5px;margin-bottom:12px;}
+    .cta-strip p{font-size:16px;color:#64748B;margin-bottom:28px;}
+    footer{background:#F8FAFC;border-top:1px solid #E2E8F0;padding:28px 6%;}
+    .footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+    .footer-logo{height:32px;opacity:0.45;}
+    footer p{font-size:12.5px;color:#94A3B8;}
+    .web-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.5);display:none;align-items:center;justify-content:center;z-index:300;padding:20px;}
+    .web-modal{background:white;border-radius:16px;padding:28px;width:100%;max-width:400px;}
+    .web-modal h3{font-size:17px;font-weight:700;margin-bottom:6px;}
+    .web-modal > p{font-size:13px;color:#64748B;margin-bottom:18px;line-height:1.5;}
+    .modal-info{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px;margin-bottom:20px;font-size:13.5px;line-height:1.5;}
+    .modal-btns{display:flex;gap:10px;}
+    .modal-btns a{flex:1;padding:10px;text-align:center;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;transition:all 0.15s;}
+    .mb-out{border:1px solid #E2E8F0;color:#0F172A;background:white;}
+    .mb-out:hover{background:#F8FAFC;}
+    .mb-dark{background:#0F172A;color:white;}
+    .mb-dark:hover{background:#1E293B;}
+    .rcard-carousel{position:relative;height:220px;overflow:hidden;border-radius:12px 12px 0 0;background:#F1F5F9;}
+    .rcard-carousel .slides{display:flex;height:100%;transition:transform .35s ease;}
+    .rcard-carousel .slide{min-width:100%;height:220px;object-fit:cover;display:block;flex-shrink:0;}
+    .rcard-carousel .slide-ph{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:56px;color:#CBD5E1;}
+    .rcard-carousel .c-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);color:white;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:3;}
+    .rcard-carousel .c-btn.prev{left:10px;}.rcard-carousel .c-btn.next{right:10px;}
+    .rcard-carousel .c-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;}
+    .rcard-carousel .c-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:background .2s;}
+    .rcard-carousel .c-dot.active{background:white;}
+    @media(max-width:768px){.hero h1{font-size:34px;}.about-grid{grid-template-columns:1fr;}.contact-grid{grid-template-columns:1fr;}.rooms-grid{grid-template-columns:1fr;}.hdr-nav{display:none;}.footer-inner{flex-direction:column;text-align:center;}}
+  </style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="hdr">
+    <a href="web.html"><img src="logo.png" alt="Casona Santa Rosa" class="logo-img" onerror="this.style.display='none';this.nextSibling.style.display='block'"><span style="display:none;color:white;font-size:16px;font-weight:700;">🏨 Casona Santa Rosa</span></a>
+    <nav class="hdr-nav">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#habitaciones">Habitaciones</a>
+      <a href="#comodidades">Comodidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="hdr-btns">
+      <button class="hdr-btn btn-ghost-w" id="btnLogin" onclick="window.location.href='index.html'">Iniciar sesión</button>
+      <button class="hdr-btn btn-solid-w" onclick="document.getElementById('habitaciones').scrollIntoView({behavior:'smooth'})">Reservar ahora</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <img src="logo.png" alt="Casona Santa Rosa" class="hero-logo" onerror="this.style.display='none'">
+    <div class="hero-eyebrow">✦ Centro histórico · Chía, Cundinamarca</div>
+    <h1>Bienvenido a <em>Casona Santa Rosa</em></h1>
+    <p>Hotel boutique con más de 13 años de experiencia, ubicado en el corazón histórico de Chía. Descanso, calidez y atención personalizada las 24 horas.</p>
+    <div class="hero-ctas">
+      <button class="cta-p" onclick="document.getElementById('habitaciones').scrollIntoView({behavior:'smooth'})">Ver habitaciones</button>
+      <button class="cta-s" onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">Conocer más</button>
+    </div>
+    <div class="hero-bar">
+      <div class="hero-stat"><strong>13+</strong><span>Años de experiencia</span></div>
+      <div class="hero-stat"><strong>14</strong><span>Habitaciones</span></div>
+      <div class="hero-stat"><strong>24/7</strong><span>Atención al huésped</span></div>
+      <div class="hero-stat"><strong>Chía</strong><span>Centro histórico</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="inner">
+    <div class="eyebrow">Quiénes somos</div>
+    <h2 class="sec-title">Un lugar con historia y calidez</h2>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>El Hotel Boutique Casona Santa Rosa está ubicado en el centro histórico de Chía, dentro de una zona peatonal que permite a los huéspedes disfrutar de un entorno tranquilo, seguro y con fácil acceso a los principales atractivos culturales y comerciales del sector.</p>
+        <p>Atendemos a turistas nacionales, extranjeros y deportistas, ofreciendo un ambiente acogedor y exclusivo con atención personalizada durante las 24 horas del día. Nuestro equipo de 6 personas garantiza un servicio continuo y organizado en todas las áreas.</p>
+        <div class="feats">
+          <div class="feat"><div class="feat-ico">🍳</div><div><h4>Desayuno incluido</h4><p>En todas las habitaciones</p></div></div>
+          <div class="feat"><div class="feat-ico">📍</div><div><h4>Zona peatonal</h4><p>Centro histórico de Chía</p></div></div>
+          <div class="feat"><div class="feat-ico">🕐</div><div><h4>Atención 24/7</h4><p>Siempre disponibles</p></div></div>
+          <div class="feat"><div class="feat-ico">🌿</div><div><h4>Ambiente tranquilo</h4><p>Entorno seguro y acogedor</p></div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <img src="logo.png" alt="Casona Santa Rosa" class="about-logo" onerror="this.textContent='🏨'">
+        <p>Chía, Cundinamarca · Desde 2012</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="habitaciones" style="background:white;">
+  <div class="inner">
+    <div class="eyebrow">Nuestras habitaciones</div>
+    <h2 class="sec-title">Encuentra tu espacio ideal</h2>
+    <p class="sec-sub">14 habitaciones diseñadas para adaptarse a tus necesidades. Todas incluyen desayuno y baño privado.</p>
+    <div class="rooms-grid" id="roomsGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:48px;color:#94A3B8;font-size:13px;">Cargando habitaciones...</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FAFAF8;" id="comodidades">
+  <div class="inner">
+    <div class="eyebrow">Lo que incluye tu estadía</div>
+    <h2 class="sec-title">Todo lo que necesitas</h2>
+    <p class="sec-sub">Cada habitación está equipada para que tu estadía sea cómoda y completa.</p>
+    <div class="ameni-grid">
+      <div class="ameni"><div class="ameni-ico">🛁</div><h4>Baño privado</h4><p>Con ducha de agua caliente</p></div>
+      <div class="ameni"><div class="ameni-ico">🍳</div><h4>Desayuno incluido</h4><p>En todas las habitaciones</p></div>
+      <div class="ameni"><div class="ameni-ico">📺</div><h4>Televisión</h4><p>En cada habitación</p></div>
+      <div class="ameni"><div class="ameni-ico">📶</div><h4>WiFi</h4><p>Conexión a internet</p></div>
+      <div class="ameni"><div class="ameni-ico">🪑</div><h4>Escritorio</h4><p>Ideal para trabajo remoto</p></div>
+      <div class="ameni"><div class="ameni-ico">👗</div><h4>Armario</h4><p>Amplio espacio de almacenamiento</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="inner">
+    <div class="eyebrow">Encuéntranos</div>
+    <h2 class="sec-title">Información de contacto</h2>
+    <p class="sec-sub">Estamos disponibles para atenderte en cualquier momento.</p>
+    <div class="contact-grid">
+      <div class="ccard"><div class="ccard-ico">📍</div><h4>Ubicación</h4><p>Centro histórico de Chía<br>Cundinamarca, Colombia<br>Zona peatonal</p></div>
+      <div class="ccard"><div class="ccard-ico">📞</div><h4>Teléfono</h4><p>+57 (601) 000-0000<br>Disponible las 24 horas<br>todos los días</p></div>
+      <div class="ccard"><div class="ccard-ico">✉️</div><h4>Correo</h4><p>recepcion@hotelboutique.com<br>admin@hotelboutique.com</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <h2>¿Listo para tu estadía?</h2>
+  <p>Reserva directamente con nosotros. Todas las habitaciones incluyen desayuno.</p>
+  <button class="cta-p" style="background:#0F172A;color:white;font-size:15px;padding:14px 32px;" onclick="window.location.href='index.html'">Reservar ahora →</button>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <img src="logo.png" alt="Casona Santa Rosa" class="footer-logo" onerror="this.style.display='none'">
+    <p>© <span id="yr"></span> Hotel Boutique Casona Santa Rosa · Chía, Cundinamarca, Colombia</p>
+    <a href="index.html" style="font-size:12.5px;color:#94A3B8;">Área privada →</a>
+  </div>
+</footer>
+
+<div class="web-overlay" id="webModal">
+  <div class="web-modal">
+    <h3>Reservar habitación</h3>
+    <p>Para completar tu reserva necesitas una cuenta. Es rápido y gratuito.</p>
+    <div class="modal-info" id="webModalInfo"></div>
+    <div class="modal-btns">
+      <a href="index.html" class="mb-out">Iniciar sesión</a>
+      <a href="index.html" class="mb-dark" onclick="localStorage.setItem('irRegistro','1')">Crear cuenta gratis</a>
+    </div>
+    <p style="text-align:center;margin-top:14px;font-size:12px;color:#94A3B8;cursor:pointer;" onclick="document.getElementById('webModal').style.display='none'">Cancelar</p>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/db-adapter.js"></script>
+<script>
+  window.addEventListener('scroll', () => document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 40));
+
+  const s = obtenerSesion();
+  if (s) {
+    const btn = document.getElementById('btnLogin');
+    btn.textContent = '👤 ' + s.nombre.split(' ')[0];
+    btn.onclick = () => window.location.href = {admin:'admin.html',recepcionista:'recepcion.html',limpieza:'limpieza.html',cliente:'cliente.html'}[s.rol]||'cliente.html';
+  }
+
+  const tipos = { sencilla:'Habitación Sencilla', doble:'Habitación Doble', suite:'Suite', familiar:'Habitación Familiar', semidoble:'Habitación Semidoble' };
+
+  async function cargarRooms() {
+    const { data } = await db.from('habitaciones')
+      .select('id,numero,tipo,capacidad,precio_base,estado,descripcion,foto_url,fotos')
+      .neq('estado','bloqueada')
+      .order('tipo')
+      .order('numero');
+    if (!data?.length) {
+      document.getElementById('roomsGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:#94A3B8;">No hay habitaciones disponibles.</div>';
+      return;
+    }
+    document.getElementById('roomsGrid').innerHTML = data.map(h => {
+      const fotos = (Array.isArray(h.fotos) && h.fotos.length > 0) ? h.fotos : (h.foto_url ? [h.foto_url] : []);
+      const cid = 'wc_' + h.id;
+      const slides = fotos.length > 0
+        ? fotos.map(f => `<img class="slide" src="${f}" onerror="this.style.display='none'">`).join('')
+        : '<div class="slide-ph">🛏</div>';
+      const prevBtn = fotos.length > 1 ? `<button class="c-btn prev" type="button">‹</button>` : '';
+      const nextBtn = fotos.length > 1 ? `<button class="c-btn next" type="button">›</button>` : '';
+      const dots = fotos.length > 1 ? `<div class="c-dots">${fotos.map((_,i) => `<div class="c-dot${i===0?' active':''}"></div>`).join('')}</div>` : '';
+      const estaDisponible = h.estado === 'disponible';
+      return `<div class="rcard">
+        <div class="rcard-carousel" id="${cid}" data-total="${fotos.length||1}">
+          <div class="slides">${slides}</div>${prevBtn}${nextBtn}${dots}
+        </div>
+        <div class="rcard-body">
+          <div class="rcard-tipo">${tipos[h.tipo]||h.tipo}</div>
+          <div class="rcard-name">Habitación #${h.numero}</div>
+          ${h.descripcion ? `<div class="rcard-desc">${h.descripcion}</div>` : ''}
+          <div class="rcard-tags">
+            <span class="tag">🛁 Baño privado</span>
+            <span class="tag">🍳 Desayuno incluido</span>
+            <span class="tag">📺 TV</span>
+            <span class="tag">📶 WiFi</span>
+            ${h.capacidad > 1 ? `<span class="tag">👥 Hasta ${h.capacidad} personas</span>` : '<span class="tag">👤 1 persona</span>'}
+          </div>
+          <div class="rcard-footer">
+            <div>
+              <div class="rcard-price">$${Number(h.precio_base).toLocaleString('es-CO')}<small> COP/noche</small></div>
+              <span class="rcard-status ${estaDisponible ? 's-disp' : 's-ocu'}" style="margin-top:5px;display:inline-flex;">
+                ${estaDisponible ? '● Disponible' : '● No disponible'}
+              </span>
+            </div>
+            <button class="r-btn" ${!estaDisponible ? 'disabled' : ''} onclick="reservar(${h.id},'${h.numero}','${tipos[h.tipo]||h.tipo}',${h.precio_base})">
+              ${estaDisponible ? 'Reservar' : 'Ocupada'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    initWebCarruseles(document.getElementById('roomsGrid'));
+  }
+
+  function reservar(id, num, tipo, precio) {
+    localStorage.setItem('habReservar', JSON.stringify({id, num, tipo, precio}));
+    const s = obtenerSesion();
+    if (s && s.rol === 'cliente') { window.location.href = 'cliente.html'; return; }
+    document.getElementById('webModalInfo').innerHTML = `<strong>Habitación #${num}</strong> · ${tipo}<br>Precio: <strong style="color:#059669;">$${Number(precio).toLocaleString('es-CO')} COP/noche</strong> · Desayuno incluido 🍳`;
+    document.getElementById('webModal').style.display = 'flex';
+  }
+
+  document.getElementById('webModal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+
+  function initWebCarruseles(contenedor) {
+    contenedor.querySelectorAll('.rcard-carousel').forEach(car => {
+      const total = parseInt(car.dataset.total) || 1;
+      if (total <= 1) return;
+      let idx = 0;
+      const slides = car.querySelector('.slides');
+      const dots = car.querySelectorAll('.c-dot');
+      function goTo(n) {
+        idx = (n + total) % total;
+        slides.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+      car.querySelector('.prev')?.addEventListener('click', () => goTo(idx - 1));
+      car.querySelector('.next')?.addEventListener('click', () => goTo(idx + 1));
+      dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+    });
+  }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  cargarRooms();
+</script>
+</body>
+</html>

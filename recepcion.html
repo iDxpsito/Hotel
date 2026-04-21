@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recepción — Casona Santa Rosa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <style>
+    .cnt-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px;margin-bottom:18px;}
+    .cnt-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+    .cnt-row+.cnt-row{border-top:1px solid #E2E8F0;}
+    .cnt-label{font-size:14px;font-weight:500;}
+    .cnt-sub{font-size:12px;color:#94A3B8;}
+    .cnt-ctrl{display:flex;align-items:center;gap:14px;}
+    .cnt-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid #CBD5E1;background:white;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#475569;line-height:1;padding:0;font-family:inherit;}
+    .cnt-btn:hover{border-color:#94A3B8;background:#F8FAFC;}
+    .cnt-val{font-size:16px;font-weight:600;min-width:22px;text-align:center;}
+    .badge-pago{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:500;}
+    .bp-pendiente{background:#FEF3C7;color:#92400E;}
+    .bp-parcial{background:#EFF6FF;color:#1E40AF;}
+    .bp-pagado{background:#ECFDF5;color:#065F46;}
+  .flatpickr-input{cursor:pointer!important;}
+  /* Gantt Recepcion */
+  .cal-table{border-collapse:collapse;width:100%;min-width:700px;}
+  .cal-hab{padding:9px 12px;font-size:12.5px;font-weight:500;white-space:nowrap;border-right:1px solid #E2E8F0;border-bottom:1px solid #F1F5F9;background:#FAFAFA;min-width:120px;}
+  .cal-hab-header{padding:8px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;background:#F8FAFC;border-right:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;}
+  .cal-dia{padding:3px;border-right:1px solid #F1F5F9;border-bottom:1px solid #F1F5F9;min-width:68px;vertical-align:top;height:40px;position:relative;cursor:pointer;}
+  .cal-dia:hover{background:#FAFFF8;}
+  .cal-dia-header{padding:7px 4px;text-align:center;border-right:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;font-size:11px;font-weight:600;color:#64748B;background:#F8FAFC;cursor:pointer;}
+  .cal-dia-header.hoy{background:#EEF2FF;color:#4338CA;}
+  .cal-bar{position:absolute;top:5px;left:2px;right:2px;height:28px;border-radius:5px;display:flex;align-items:center;padding:0 6px;font-size:11px;font-weight:600;color:white;cursor:pointer;overflow:hidden;white-space:nowrap;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+  .cal-bar:hover{opacity:.85;}
+  .cal-popup{position:fixed;z-index:9999;background:#0F172A;color:white;border-radius:12px;padding:15px;width:250px;box-shadow:0 8px 32px rgba(0,0,0,.35);font-size:12.5px;line-height:1.6;}
+  .cal-popup h4{font-size:13.5px;font-weight:700;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:7px;}
+  .cp-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px;}
+  .cp-label{color:rgba(255,255,255,.45);font-size:11.5px;}
+  /* Carrusel habitaciones recepcion */
+  .carousel{position:relative;width:100%;height:130px;overflow:hidden;border-radius:8px 8px 0 0;background:#F1F5F9;}
+  .carousel-slides{display:flex;height:100%;transition:transform .3s ease;}
+  .carousel-slide{min-width:100%;height:130px;object-fit:cover;display:block;}
+  .carousel-slide-placeholder{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#CBD5E1;}
+  .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);color:white;border:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;z-index:3;}
+  .carousel-btn.prev{left:5px;}.carousel-btn.next{right:5px;}
+  
+  /* Popup en móvil: bottom sheet */
+  @media (max-width: 768px) {
+    .cal-popup {
+      position: fixed !important;
+      left: 8px !important;
+      right: 8px !important;
+      bottom: 16px !important;
+      top: auto !important;
+      width: auto !important;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 16px !important;
+      z-index: 10000 !important;
+    }
+  }
+
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <img src="logo.png" alt="CSR" style="height:36px;filter:brightness(0)invert(1);opacity:.85;margin-bottom:5px;" onerror="this.style.display='none';document.getElementById('logoFb').style.display='block'">
+      <div id="logoFb" style="display:none;color:white;font-size:13px;font-weight:600;margin-bottom:4px;">🏨 Casona Santa Rosa</div>
+      <p style="color:rgba(255,255,255,.35);font-size:11px;">Chía, Cundinamarca</p>
+    </div>
+    <div class="sb-divider"></div>
+    <nav class="sb-nav">
+      <button class="nav-item active" onclick="tab('habitaciones',this)"><span class="ico">🛏</span> Habitaciones</button>
+      <button class="nav-item" onclick="tab('nueva-reserva',this)"><span class="ico">➕</span> Nueva Reserva</button>
+      <button class="nav-item" onclick="tab('reservas',this)"><span class="ico">📋</span> Reservas</button>
+      <button class="nav-item" onclick="tab('checkin',this)"><span class="ico">✅</span> Check-in / Out</button>
+      <button class="nav-item" onclick="tab('pagos',this)"><span class="ico">💰</span> Pagos</button>
+      <div class="sb-divider" style="margin:8px 0;"></div>
+      <button class="nav-item" id="btnVolver" style="display:none;" onclick="location.href='admin.html'"><span class="ico">⬅️</span> Volver al admin</button>
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-user-name" id="sbName">Cargando...</div>
+      <div class="sb-user-role" id="sbRole">Recepcionista</div>
+      <button class="btn-logout" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- SALUDO -->
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:12px;padding:13px 20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div id="g-av" style="width:40px;height:40px;border-radius:50%;background:#0F172A;color:white;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;"></div>
+        <div>
+          <p id="g-saludo" style="font-size:17px;font-weight:600;color:#0F172A;">Hola 👋</p>
+          <p id="g-fecha" style="font-size:12px;color:#64748B;margin-top:2px;"></p>
+        </div>
+      </div>
+      <span id="g-role" class="role-pill"></span>
+    </div>
+
+    <!-- HABITACIONES -->
+    <div id="pane-habitaciones" class="tab-content active">
+      <div class="sec-header"><div><h2>Habitaciones</h2><p>Estado actual</p></div></div>
+      <div class="stats-grid" id="statsHabs"></div>
+      <div class="room-grid" id="gridHabs"><div class="loading">Cargando...</div></div>
+    </div>
+
+    <!-- NUEVA RESERVA -->
+    <div id="pane-nueva-reserva" class="tab-content">
+      <div class="sec-header"><div><h2>Nueva Reserva</h2><p>Registra una nueva reserva</p></div></div>
+      <div class="form-wrap" style="max-width:700px;">
+
+        <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;margin-bottom:13px;">Datos del huésped</p>
+        <div class="form-grid" style="gap:12px;margin-bottom:20px;">
+          <div class="form-group"><label>Nombre *</label><input id="r_nom" placeholder="Nombre"></div>
+          <div class="form-group"><label>Apellido *</label><input id="r_ape" placeholder="Apellido"></div>
+          <div class="form-group"><label>Documento *</label><input id="r_doc" placeholder="Cédula o pasaporte"></div>
+          <div class="form-group"><label>Teléfono</label><input id="r_tel" placeholder="Número de contacto"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="r_email" placeholder="correo@ejemplo.com"></div>
+          <div class="form-group"><label>Empresa</label><input id="r_emp" placeholder="Empresa (si aplica)"></div>
+        </div>
+
+        <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;margin-bottom:13px;">Fechas y habitación</p>
+        <div class="form-grid" style="gap:12px;margin-bottom:20px;">
+          <div class="form-group"><label>Fecha de entrada *</label><input id="r_ent" placeholder="Seleccionar fecha" readonly style="cursor:pointer;background:white;"></div>
+          <div class="form-group"><label>Fecha de salida <span style="font-weight:400;color:#94A3B8;font-size:11px;">(opcional)</span></label>
+            <input id="r_sal" placeholder="Seleccionar o dejar vacío" readonly style="cursor:pointer;background:white;">
+          </div>
+          <div class="form-group"><label>Habitación(es) *</label><select id="r_hab" multiple size="4" style="min-height:120px;"><option value="">Selecciona fechas primero...</option></select><small style="display:block;margin-top:6px;font-size:12px;color:#64748B;">Ctrl/Cmd + clic para seleccionar varias habitaciones.</small></div>
+          <div class="form-group"><label>Hora estimada de llegada</label>
+            <select id="r_hora"><option value="">Sin especificar</option>
+              <option value="08:00">08:00 am</option><option value="09:00">09:00 am</option><option value="10:00">10:00 am</option>
+              <option value="11:00">11:00 am</option><option value="12:00">12:00 pm</option><option value="13:00">01:00 pm</option>
+              <option value="14:00">02:00 pm</option><option value="15:00">03:00 pm</option><option value="16:00">04:00 pm</option>
+              <option value="17:00">05:00 pm</option><option value="18:00">06:00 pm</option><option value="19:00">07:00 pm</option>
+              <option value="20:00">08:00 pm</option><option value="21:00">09:00 pm</option><option value="22:00">10:00 pm</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Canal</label>
+            <select id="r_canal"><option value="directo">Directo</option><option value="web">Página web</option>
+              <option value="ayenda">Ayenda</option><option value="booking">Booking.com</option>
+              <option value="airbnb">Airbnb</option><option value="otro">Otro</option></select>
+          </div>
+          <div class="form-group"><label>Código promocional</label>
+            <input id="r_promo" placeholder="Código (opcional)" oninput="this.value=this.value.toUpperCase()">
+          </div>
+        </div>
+
+        <p style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;margin-bottom:13px;">Huéspedes</p>
+        <div class="cnt-box">
+          <div style="font-size:12px;color:#64748B;margin-bottom:10px;" id="cnt_cap_msg">Selecciona una habitación para ver la capacidad disponible.</div>
+          <div class="cnt-row">
+            <div class="cnt-label">Adultos</div>
+            <div class="cnt-ctrl">
+              <button type="button" class="cnt-btn" id="btn_menos_adultos" onclick="cntCambiar('adultos',-1)">−</button>
+              <span class="cnt-val" id="cnt_adultos">1</span>
+              <button type="button" class="cnt-btn" id="btn_mas_adultos" onclick="cntCambiar('adultos',1)">+</button>
+            </div>
+          </div>
+          <div class="cnt-row">
+            <div><div class="cnt-label">Niños</div><div class="cnt-sub">3 a 17 años · cuentan en capacidad</div></div>
+            <div class="cnt-ctrl">
+              <button type="button" class="cnt-btn" id="btn_menos_ninos" onclick="cntCambiar('ninos',-1)">−</button>
+              <span class="cnt-val" id="cnt_ninos">0</span>
+              <button type="button" class="cnt-btn" id="btn_mas_ninos" onclick="cntCambiar('ninos',1)">+</button>
+            </div>
+          </div>
+          <div class="cnt-row">
+            <div><div class="cnt-label">Bebés</div><div class="cnt-sub">0 a 2 años · no cuentan en capacidad</div></div>
+            <div class="cnt-ctrl">
+              <button type="button" class="cnt-btn" onclick="cntCambiar('bebes',-1)">−</button>
+              <span class="cnt-val" id="cnt_bebes">0</span>
+              <button type="button" class="cnt-btn" onclick="cntCambiar('bebes',1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;"><label>Observaciones</label>
+          <textarea id="r_obs" rows="2" placeholder="Solicitudes especiales, alergias, preferencias..."></textarea>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;margin-bottom:18px;">
+          <input type="checkbox" id="r_des" style="width:15px;height:15px;"> Incluye desayuno (reserva directa)
+        </label>
+
+        <div id="r_promo_msg" style="display:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:13px;color:#1D4ED8;"></div>
+        <div id="r_resumen" style="display:none;background:#F0FDF4;border:1px solid #A7F3D0;border-radius:10px;padding:14px;margin-bottom:14px;font-size:13.5px;line-height:1.8;"></div>
+        <div id="r_err" class="alert a-err"></div>
+        <div id="r_ok" class="alert a-ok"></div>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <button class="btn btn-out" onclick="calcResumen()">Ver resumen</button>
+          <button class="btn btn-dark" onclick="crearReserva()">Confirmar reserva</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESERVAS -->
+    <div id="pane-reservas" class="tab-content">
+      <div class="sec-header">
+        <div><h2>Reservas</h2><p>Calendario de ocupación</p></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-out btn-sm" onclick="navRec(-7)">← 7 días</button>
+          <button class="btn btn-out btn-sm" onclick="navRec(0)">Hoy</button>
+          <button class="btn btn-out btn-sm" onclick="navRec(7)">7 días →</button>
+          <div style="width:1px;height:20px;background:#E2E8F0;"></div>
+          <button class="btn btn-sm" id="rBtnGantt" onclick="cambiarVistaRec('gantt')" style="background:#0F172A;color:white;">📅 Calendario</button>
+          <button class="btn btn-out btn-sm" id="rBtnLista" onclick="cambiarVistaRec('lista')">📋 Lista</button>
+        </div>
+      </div>
+
+      <!-- GANTT -->
+      <div id="recVistaGantt">
+        <div id="recFechaRango" style="font-size:13px;font-weight:500;color:#64748B;margin-bottom:12px;text-align:center;"></div>
+        <div style="overflow-x:auto;border:1px solid #E2E8F0;border-radius:12px;background:white;margin-bottom:18px;">
+          <div id="recGanttGrid"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div class="card"><div class="card-top"><h3 style="color:#059669;">✅ Llegadas — <span id="recDiaLbl">hoy</span></h3></div><div id="recLlegadas"><div class="loading">Cargando...</div></div></div>
+          <div class="card"><div class="card-top"><h3 style="color:#DC2626;">🚪 Salidas — <span id="recDiaLbl2">hoy</span></h3></div><div id="recSalidas"><div class="loading">Cargando...</div></div></div>
+        </div>
+      </div>
+
+      <!-- LISTA -->
+      <div id="recVistaLista" style="display:none;">
+        <div style="background:white;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;">
+          <div style="padding:14px 18px;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="position:relative;flex:1;min-width:200px;">
+              <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#94A3B8;font-size:13px;pointer-events:none;">🔍</span>
+              <input id="searchReserva" placeholder="Buscar código o huésped…" oninput="cargarReservas()" style="padding:7px 12px 7px 32px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;font-family:inherit;width:100%;outline:none;transition:border-color .15s;" onfocus="this.style.borderColor='#6366F1'" onblur="this.style.borderColor='#E2E8F0'">
+            </div>
+            <select id="filtroRes" onchange="cargarReservas()" style="padding:7px 12px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;font-family:inherit;background:white;cursor:pointer;outline:none;">
+              <option value="">Todos los estados</option>
+              <option value="confirmada">✅ Confirmadas</option>
+              <option value="checkin">🏨 En hotel</option>
+              <option value="checkout">✔ Completadas</option>
+              <option value="cancelada">❌ Canceladas</option>
+              <option value="no_show">👻 No Show</option>
+            </select>
+          </div>
+          <div id="tablaRes" style="min-height:60px;">
+            <div style="padding:28px;text-align:center;color:#94A3B8;font-size:13px;">⏳ Cargando reservas…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECK-IN/OUT -->
+    <div id="pane-checkin" class="tab-content">
+      <div class="sec-header"><div><h2>Check-in / Check-out</h2><p>Llegadas y salidas de hoy</p></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div class="card"><div class="card-top"><h3 style="color:#059669;">🔑 Llegadas de hoy</h3></div><div id="llegadas"><div class="loading">Cargando...</div></div></div>
+        <div class="card"><div class="card-top"><h3 style="color:#DC2626;">🚪 Salidas de hoy</h3></div><div id="salidas"><div class="loading">Cargando...</div></div></div>
+      </div>
+    </div>
+
+    <!-- PAGOS -->
+    <div id="pane-pagos" class="tab-content">
+      <div class="sec-header"><div><h2>Registrar Pago</h2><p>Selecciona la reserva con saldo pendiente</p></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div class="form-wrap">
+          <div class="form-group" style="margin-bottom:12px;"><label>Reservas pendientes de pago</label>
+            <select id="p_sel" onchange="seleccionarRes()" style="padding:9px 12px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;font-family:inherit;width:100%;">
+              <option value="">-- Seleccionar --</option>
+            </select>
+          </div>
+          <div id="p_info" style="display:none;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:12px;font-size:13px;margin-bottom:12px;line-height:1.75;"></div>
+          <div class="form-group" style="margin-bottom:12px;"><label>Monto a pagar (COP)</label><input type="number" id="p_monto" placeholder="Valor en pesos"></div>
+          <div class="form-group" style="margin-bottom:12px;"><label>Método de pago</label>
+            <select id="p_met"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option>
+              <option value="transferencia">Transferencia</option><option value="nequi">Nequi</option>
+              <option value="daviplata">Daviplata</option><option value="otro">Otro</option></select>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;"><label>Referencia / Nota</label><input id="p_obs" placeholder="Referencia o descripción"></div>
+          <div id="p_err" class="alert a-err"></div>
+          <div id="p_ok" class="alert a-ok"></div>
+          <button class="btn btn-ok" style="width:100%;" onclick="registrarPago()">Registrar pago</button>
+        </div>
+        <div class="card tbl-wrap"><div class="card-top"><h3>Últimos pagos</h3></div><div id="tablaPagos"><div class="loading">Cargando...</div></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL RESERVA -->
+<div class="modal-overlay" id="mRes" style="display:none;">
+  <div class="modal" style="max-width:620px;">
+    <div class="modal-hdr"><h3>Detalle de Reserva <span id="mResId" style="color:#94A3B8;font-size:14px;"></span></h3><button class="close-btn" onclick="document.getElementById('mRes').style.display='none'">×</button></div>
+    <div id="mResBody"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+<script>
+const esLocale = {
+  weekdays: {
+    shorthand: ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+    longhand: ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado']
+  },
+  months: {
+    shorthand: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+    longhand: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
+  },
+  firstDayOfWeek: 1,
+  ordinal: () => '',
+  rangeSeparator: ' a ',
+  weekAbbreviation: 'Sem'
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pocketbase@0.21.3/dist/pocketbase.umd.js"></script>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/db-adapter.js"></script>
+<script>
+// ── SANITIZAR XSS ──
+function esc(s){if(!s&&s!==0)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+// ── UTILIDADES DE FECHA ──
+function parseISOToLocalDate(str) {
+  if (!str) return null;
+  const [y,m,d] = str.split('-');
+  if (!y || !m || !d) return null;
+  return new Date(Number(y), Number(m) - 1, Number(d));
+}
+
+function toISODate(date) {
+  if (!(date instanceof Date) || isNaN(date)) return null;
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+}
+</script>
+<script src="js/shared.js"></script>
+<script src="js/email.js"></script>
+<script>
+const yo = verificarSesion('recepcionista');
+const todayStr = toLocalDateString(new Date());
+if (yo) {
+  document.getElementById('sbName').textContent = yo.nombre;
+  document.getElementById('sbRole').textContent = yo.rol==='admin'?'Administrador':'Recepcionista';
+  document.getElementById('g-av').textContent = yo.nombre.charAt(0).toUpperCase();
+  mostrarSaludo(yo);
+  if (yo.rol==='admin') document.getElementById('btnVolver').style.display='flex';
+}
+
+// ── FLATPICKR ──
+let fpEnt, fpSal;
+
+function initCals() {
+  fpEnt = flatpickr('#r_ent', {
+    locale: esLocale, minDate: 'today', dateFormat: 'd/m/Y', defaultDate: null, disableMobile: true,
+    onChange: function(dates) {
+      if (dates[0] && fpSal) {
+        fpSal.set('minDate', dates[0]);
+        const d = new Date(dates[0]); d.setDate(d.getDate()+1);
+        fpSal.setDate(null,true);
+      }
+      buscarHabsDisponibles();
+    }
+  });
+  fpSal = flatpickr('#r_sal', {
+    locale: esLocale, minDate: 'today', dateFormat: 'd/m/Y', defaultDate: null, disableMobile: true,
+    onChange: function() { buscarHabsDisponibles(); }
+  });
+}
+
+function fpToISO(str) {
+  if (!str) return null;
+  const [d,m,y] = str.split('/');
+  if (!d||!m||!y) return null;
+  return `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+}
+
+// ── CONTADORES ──
+const cntVals = { adultos:1, ninos:0, bebes:0 };
+let capMaxHab = 10; // se actualiza al seleccionar habitación
+
+function cntCambiar(t, d) {
+  const esCapacidad = (t === 'adultos' || t === 'ninos'); // bebes no cuentan
+  const minVal = t === 'adultos' ? 1 : 0;
+  const nuevaPersonas = esCapacidad ? (cntVals.adultos + cntVals.ninos + (t==='adultos'?d:0) + (t==='ninos'?d:0)) : 999;
+  if (esCapacidad && d > 0 && nuevaPersonas > capMaxHab) {
+    const msg = document.getElementById('cnt_cap_msg');
+    if (msg) { msg.textContent = `⚠️ La habitación tiene capacidad máxima para ${capMaxHab} persona${capMaxHab>1?'s':''}.`; msg.style.color='#DC2626'; }
+    return;
+  }
+  cntVals[t] = Math.max(minVal, Math.min(t==='bebes'?5:capMaxHab, cntVals[t]+d));
+  document.getElementById('cnt_'+t).textContent = cntVals[t];
+  actualizarBotonesCapacidad();
+}
+
+function actualizarBotonesCapacidad() {
+  const total = cntVals.adultos + cntVals.ninos;
+  const restante = capMaxHab - total;
+  const msg = document.getElementById('cnt_cap_msg');
+  if (msg) {
+    if (capMaxHab < 10) {
+      msg.style.color = restante === 0 ? '#DC2626' : restante === 1 ? '#D97706' : '#059669';
+      msg.textContent = restante === 0
+        ? `✗ Capacidad máxima alcanzada (${capMaxHab} personas)`
+        : `Capacidad disponible: ${restante} lugar${restante===1?'':'es'} restante${restante===1?'':'s'} de ${capMaxHab}`;
+    }
+  }
+  // Deshabilitar botón + si capacidad llena
+  const btnMasA = document.getElementById('btn_mas_adultos');
+  const btnMasN = document.getElementById('btn_mas_ninos');
+  if (btnMasA) { btnMasA.disabled = total >= capMaxHab; btnMasA.style.opacity = total >= capMaxHab ? '0.35' : '1'; }
+  if (btnMasN) { btnMasN.disabled = total >= capMaxHab; btnMasN.style.opacity = total >= capMaxHab ? '0.35' : '1'; }
+}
+
+function setCapacidadHab(cap) {
+  capMaxHab = cap || 10;
+  // Si hay más personas que capacidad, ajustar
+  if (cntVals.adultos + cntVals.ninos > capMaxHab) {
+    cntVals.adultos = Math.min(cntVals.adultos, capMaxHab);
+    cntVals.ninos = Math.max(0, capMaxHab - cntVals.adultos);
+    document.getElementById('cnt_adultos').textContent = cntVals.adultos;
+    document.getElementById('cnt_ninos').textContent = cntVals.ninos;
+  }
+  actualizarBotonesCapacidad();
+}
+
+// ── TABS ──
+function tab(nombre, el) {
+  if(_recPopup){_recPopup.remove();_recPopup=null;}
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('pane-'+nombre).classList.add('active');
+  el.classList.add('active');
+  closeSidebar();
+  localStorage.setItem('recTab', nombre);
+  if(nombre==='habitaciones') cargarHabs();
+  if(nombre==='nueva-reserva') buscarHabsDisponibles();
+  if(nombre==='reservas'){initRecGantt();}
+  if(nombre==='checkin') cargarCheckin();
+  if(nombre==='pagos') { cargarReservasPendientes(); cargarPagos(); }
+}
+
+// ── HABITACIONES ──
+async function cargarHabs() {
+  document.getElementById('gridHabs').innerHTML='<div class="loading">Cargando...</div>';
+  const {data} = await db.from('habitaciones').select('id,numero,tipo,capacidad,precio_base,estado,piso,descripcion,foto_url').order('numero');
+  if (!data) return;
+  const c={};
+  data.forEach(h=>c[h.estado]=(c[h.estado]||0)+1);
+  document.getElementById('statsHabs').innerHTML=`
+    <div class="stat-card verde"><div class="label">Disponibles</div><div class="valor">${c.disponible||0}</div></div>
+    <div class="stat-card roja"><div class="label">Ocupadas</div><div class="valor">${c.ocupada||0}</div></div>
+    <div class="stat-card naranja"><div class="label">En limpieza</div><div class="valor">${c.limpieza||0}</div></div>
+    <div class="stat-card"><div class="label">Mantenimiento</div><div class="valor">${c.mantenimiento||0}</div></div>`;
+  const et={disponible:'Disponible',ocupada:'Ocupada',limpieza:'En limpieza',mantenimiento:'Mantenimiento',bloqueada:'Bloqueada'};
+  document.getElementById('gridHabs').innerHTML=data.map(h=>{
+    const fotos = h.fotos||( h.foto_url?[h.foto_url]:[]);
+    const cid='rc_'+h.id;
+    const slides=fotos.length>0?fotos.map(f=>`<img class="carousel-slide" src="${f}" onerror="this.style.display='none'">`).join(''):'<div class="carousel-slide-placeholder">🛏</div>';
+    const prev=fotos.length>1?`<button class="carousel-btn prev" onclick="moveSl('${cid}',-1)">‹</button>`:'';
+    const next=fotos.length>1?`<button class="carousel-btn next" onclick="moveSl('${cid}',1)">›</button>`:'';
+    return `<div class="room-card">
+      <div class="carousel" id="${cid}" data-idx="0" data-total="${fotos.length||1}">
+        <div class="carousel-slides">${slides}</div>${prev}${next}
+      </div>
+      <div class="room-body">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:3px;">
+          <div class="room-number">#${h.numero}</div>
+          <span class="badge b-${h.estado}">${et[h.estado]}</span>
+        </div>
+        <div class="room-info">${cap(h.tipo)} · ${h.capacidad} pers. · Piso ${h.piso||'-'}</div>
+        <div class="room-price" style="margin:7px 0 10px;">$${Number(h.precio_base).toLocaleString('es-CO')}<small style="font-size:11px;color:#94A3B8;">/noche</small></div>
+        <select style="width:100%;padding:7px 10px;border:1px solid #E2E8F0;border-radius:8px;font-size:12.5px;font-family:inherit;" onchange="cambiarEstado(${h.id},this.value)">
+          <option value="disponible" ${h.estado==='disponible'?'selected':''}>Disponible</option>
+          <option value="ocupada" ${h.estado==='ocupada'?'selected':''}>Ocupada</option>
+          <option value="limpieza" ${h.estado==='limpieza'?'selected':''}>En limpieza</option>
+          <option value="mantenimiento" ${h.estado==='mantenimiento'?'selected':''}>Mantenimiento</option>
+          <option value="bloqueada" ${h.estado==='bloqueada'?'selected':''}>Bloqueada</option>
+        </select>
+      </div>
+    </div>`;}).join('');
+}
+async function cambiarEstado(id,estado){await db.from('habitaciones').update({estado}).eq('id',id);cargarHabs();}
+
+// ── DISPONIBILIDAD POR FECHAS ──
+async function buscarHabsDisponibles() {
+  const entStr = fpToISO(document.getElementById('r_ent').value);
+  const salStr = fpToISO(document.getElementById('r_sal').value);
+  const sel = document.getElementById('r_hab');
+  if (!entStr) { sel.innerHTML='<option value="">Selecciona la fecha de entrada primero...</option>'; return; }
+  const fechaSal = salStr || (() => { const d=new Date(entStr); d.setDate(d.getDate()+1); return toLocalDateString(d); })();
+  sel.innerHTML='<option value="">Buscando disponibilidad...</option>';
+  const {data:habs}=await db.from('habitaciones').select('*').neq('estado','bloqueada').order('numero');
+  if(!habs?.length){sel.innerHTML='<option value="">Sin habitaciones</option>';return;}
+  const {data:conflicto}=await db.from('reservas').select('habitacion_id,habitaciones_ids').in('estado',['confirmada','checkin']).lt('fecha_entrada',fechaSal).gt('fecha_salida',entStr);
+  const ocupadas=new Set();
+  (conflicto||[]).forEach(r=>{
+    if(Array.isArray(r.habitaciones_ids)) r.habitaciones_ids.forEach(id=>ocupadas.add(id));
+    else if(r.habitaciones_ids){ try{ JSON.parse(r.habitaciones_ids).forEach(id=>ocupadas.add(id)); }catch(e){} }
+    else if(r.habitacion_id) ocupadas.add(r.habitacion_id);
+  });
+  const disponibles=habs.filter(h=>!ocupadas.has(h.id));
+  if(!disponibles.length){sel.innerHTML='<option value="">Sin disponibilidad en esas fechas</option>';return;}
+  sel.innerHTML='<option value="">Seleccionar habitación...</option>'+disponibles.map(h=>`<option value="${h.id}" data-p="${h.precio_base}" data-cap="${h.capacidad}" data-tipo="${h.tipo}">#${h.numero} — ${cap(h.tipo)} — ${h.capacidad} pers. máx. — $${Number(h.precio_base).toLocaleString('es-CO')}/noche</option>`).join('');
+  sel.onchange = function() {
+    const selected = Array.from(sel.selectedOptions).filter(opt => opt.value);
+    const capTotal = selected.reduce((sum,opt) => sum + parseInt(opt.dataset.cap || 0, 10), 0);
+    if (typeof setCapacidadHab === 'function') setCapacidadHab(capTotal || 10);
+  };
+} 
+
+// ── PROMO CODES ──
+async function validarPromo(codigo) {
+  if (!codigo) return null;
+  const {data}=await db.from('codigos_promo').select('*').eq('codigo',codigo).eq('activo',true).maybeSingle();
+  if (!data) return null;
+  if (data.fecha_vencimiento && new Date(data.fecha_vencimiento) < new Date()) return null;
+  if (data.usos_max !== null && data.usos_actuales >= data.usos_max) return null;
+  return data;
+}
+
+function calcDescuento(promo, total) {
+  if (!promo) return 0;
+  if (promo.tipo==='porcentaje') return Math.round(total * promo.valor / 100);
+  if (promo.tipo==='fijo') return Math.min(promo.valor, total);
+  return 0;
+}
+
+const IVA_PCT = 0.19;
+function generarCodigoReserva() {
+  const d = new Date();
+  const y = String(d.getFullYear()).slice(-2);
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  const rand = Math.random().toString(36).substring(2,7).toUpperCase();
+  return `CSR${y}${m}${day}-${rand}`;
+}
+
+function calcularImportes(precioNocheTotal, noches, promo=null) {
+  const subtotal = Math.round(precioNocheTotal * noches);
+  const descuento = promo ? calcDescuento(promo, subtotal) : 0;
+  const subtotalConDescuento = Math.max(0, subtotal - descuento);
+  const iva = Math.round(subtotalConDescuento * IVA_PCT);
+  const total = subtotalConDescuento + iva;
+  return {subtotal, descuento, subtotalConDescuento, iva, total};
+}
+
+function selectedRoomItems(selectEl) {
+  return Array.from(selectEl.selectedOptions).map(opt => ({
+    id: parseInt(opt.value, 10),
+    numero: opt.textContent.split('—')[0].replace('#','').trim(),
+    tipo: opt.dataset.tipo,
+    precio_base: parseFloat(opt.dataset.p),
+    capacidad: parseInt(opt.dataset.cap || 0, 10)
+  }));
+}
+
+function parseReservaHabitaciones(r) {
+  try { return Array.isArray(r.habitaciones_detalle) ? r.habitaciones_detalle : (r.habitaciones_detalle ? JSON.parse(r.habitaciones_detalle) : null); }
+  catch (err) { return null; }
+}
+
+async function setReservaHabitacionesEstado(reservaId, estado) {
+  const {data:r} = await db.from('reservas').select('habitaciones_ids,habitacion_id').eq('id',reservaId).single();
+  if (!r) return;
+  let ids = [];
+  if (Array.isArray(r.habitaciones_ids)) ids = r.habitaciones_ids;
+  else if (r.habitaciones_ids) {
+    try { ids = JSON.parse(r.habitaciones_ids); } catch (e) { ids = []; }
+  }
+  if (!ids.length && r.habitacion_id) ids = [r.habitacion_id];
+  if (ids.length) await db.from('habitaciones').update({estado}).in('id', ids);
+}
+
+// ── CALCULAR RESUMEN ──
+async function calcResumen() {
+  const entStr=fpToISO(document.getElementById('r_ent').value);
+  const salStr=fpToISO(document.getElementById('r_sal').value);
+  const sel=document.getElementById('r_hab');
+  const err=document.getElementById('r_err'),res=document.getElementById('r_resumen'),pm=document.getElementById('r_promo_msg');
+  err.style.display='none';pm.style.display='none';
+  const selected = Array.from(sel.selectedOptions).filter(opt => opt.value);
+  if(!entStr||!selected.length){err.textContent='Selecciona fecha de entrada y al menos una habitación.';err.style.display='block';return;}
+  const fechaEnt=new Date(entStr);
+  const fechaSal=salStr?new Date(salStr):new Date(entStr);
+  if (!salStr) fechaSal.setDate(fechaEnt.getDate()+1);
+  const noches=Math.max(1,Math.ceil((fechaSal-fechaEnt)/864e5));
+  const habitaciones = selectedRoomItems(sel);
+  const precioNocheTotal = habitaciones.reduce((sum,h)=>sum+h.precio_base,0);
+  const promoCod=document.getElementById('r_promo').value.trim().toUpperCase();
+  const promo = promoCod ? await validarPromo(promoCod) : null;
+  const {subtotal, descuento, subtotalConDescuento, iva, total} = calcularImportes(precioNocheTotal, noches, promo);
+  const hora=document.getElementById('r_hora').value;
+  if (promoCod && !promo) {
+    pm.textContent=`⚠️ El código "${promoCod}" no es válido o está vencido.`;
+    pm.style.cssText='display:block;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:13px;color:#991B1B;';
+  } else if (promo) {
+    pm.textContent=`🏷️ "${promoCod}" aplicado: ${promo.descripcion}. Descuento: -$${descuento.toLocaleString('es-CO')}`;
+    pm.style.cssText='display:block;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:13px;color:#1D4ED8;';
+  }
+  res.style.display='block';
+  res.innerHTML=`<strong>Habitación(es):</strong> ${habitaciones.map(h=>`#${h.numero} (${cap(h.tipo)})`).join(', ')}<br>
+    <strong>Entrada:</strong> ${document.getElementById('r_ent').value} &nbsp;·&nbsp; <strong>Salida:</strong> ${salStr?document.getElementById('r_sal').value:'(1 noche por defecto)'}<br>
+    <strong>Adultos:</strong> ${cntVals.adultos} &nbsp;·&nbsp; <strong>Niños:</strong> ${cntVals.ninos} &nbsp;·&nbsp; ${noches} noche${noches>1?'s':''}<br>
+    ${hora?`<strong>Llegada:</strong> ${hora}<br>`:''}
+    ${descuento>0?`Descuento: -$${descuento.toLocaleString('es-CO')}<br>`:''}
+    <div style="font-size:13px;color:#475569;">Subtotal: $${subtotal.toLocaleString('es-CO')} COP · IVA 19%: $${iva.toLocaleString('es-CO')} COP</div>
+    <strong style="font-size:16px;color:#059669;">Total con IVA: $${total.toLocaleString('es-CO')} COP</strong>`;
+}
+
+// ── CREAR RESERVA ──
+async function crearReserva() {
+  const nom=document.getElementById('r_nom').value.trim(),ape=document.getElementById('r_ape').value.trim(),doc=document.getElementById('r_doc').value.trim();
+  const tel=document.getElementById('r_tel').value.trim(),email=document.getElementById('r_email').value.trim(),emp=document.getElementById('r_emp').value.trim();
+  const entStr=fpToISO(document.getElementById('r_ent').value);
+  let salStr=fpToISO(document.getElementById('r_sal').value);
+  const canal=document.getElementById('r_canal').value,des=document.getElementById('r_des').checked;
+  const obs=document.getElementById('r_obs').value.trim(),hora=document.getElementById('r_hora').value;
+  const promoCod=document.getElementById('r_promo').value.trim().toUpperCase();
+  const sel=document.getElementById('r_hab');
+  const selected = Array.from(sel.selectedOptions).filter(opt => opt.value);
+  const err=document.getElementById('r_err'),ok=document.getElementById('r_ok');
+  err.style.display='none';ok.style.display='none';
+  if(!nom||!ape||!doc||!selected.length||!entStr){err.textContent='Completa los campos obligatorios (*).';err.style.display='block';return;}
+  if (!salStr) { const d=new Date(entStr); d.setDate(d.getDate()+1); salStr=toLocalDateString(d); }
+  const e=new Date(entStr), s=new Date(salStr);
+  if (s <= e) { err.textContent='La fecha de salida debe ser posterior a la fecha de entrada.'; err.style.display='block'; return; }
+  const habitaciones = selectedRoomItems(sel);
+  const habitacionesIds = habitaciones.map(h=>h.id);
+  const per = cntVals.adultos + cntVals.ninos;
+  const capTotal = habitaciones.reduce((sum,h)=>sum+h.capacidad,0);
+  if (per > capTotal) { err.textContent=`La capacidad total seleccionada es ${capTotal}. Ajusta la cantidad de huéspedes o selecciona más habitaciones.`; err.style.display='block'; return; }
+  const noches=Math.max(1,Math.ceil((s-e)/864e5));
+  const precioNocheTotal = habitaciones.reduce((sum,h)=>sum+h.precio_base,0);
+  let promoData = null;
+  if(promoCod){promoData = await validarPromo(promoCod);} 
+  const {subtotal, descuento, subtotalConDescuento, iva, total} = calcularImportes(precioNocheTotal, noches, promoData);
+  const {data:cc2} = await db.from('reservas').select('habitacion_id,habitaciones_ids').in('estado',['confirmada','checkin']).lt('fecha_entrada',salStr).gt('fecha_salida',entStr);
+  const ocupadas=new Set();
+  (cc2||[]).forEach(r=>{
+    if(Array.isArray(r.habitaciones_ids)) r.habitaciones_ids.forEach(id=>ocupadas.add(id));
+    else if(r.habitaciones_ids){ try{ JSON.parse(r.habitaciones_ids).forEach(id=>ocupadas.add(id)); }catch(e){} }
+    else if(r.habitacion_id) ocupadas.add(r.habitacion_id);
+  });
+  if(habitacionesIds.some(id=>ocupadas.has(id))){err.textContent='⚠️ Una de las habitaciones seleccionadas ya no está disponible en esas fechas. Por favor elige otras.';err.style.display='block';return;}
+  let huespedId;
+  const {data:hEx}=await db.from('huespedes').select('id').eq('documento',doc).maybeSingle();
+  if(hEx){huespedId=hEx.id;} else {
+    const {data:hNu,error:eH}=await db.from('huespedes').insert({nombre:nom,apellido:ape,email:email||null,telefono:tel||null,documento:doc,empresa:emp||null,es_corporativo:!!emp}).select().single();
+    if(eH){err.textContent='Error al registrar huésped.';err.style.display='block';return;} huespedId=hNu.id;
+  }
+  const notasExtra=[obs,hora?`Hora de llegada: ${hora}`:'',cntVals.bebes>0?`Bebés: ${cntVals.bebes} (requiere cuna)`:'',promoCod&&promoData?`Promo: ${promoCod}`:''].filter(Boolean).join(' | ');
+  const reservaData = {
+    codigo: generarCodigoReserva(),
+    habitacion_id: habitacionesIds[0],
+    habitaciones_ids: habitacionesIds,
+    habitaciones_detalle: JSON.stringify(habitaciones),
+    huesped_id: huespedId,
+    fecha_entrada: entStr,
+    fecha_salida: salStr,
+    numero_personas: per,
+    canal,
+    precio_noche: precioNocheTotal,
+    subtotal,
+    descuento: descuento || 0,
+    iva,
+    total,
+    saldo_pendiente: total,
+    incluye_desayuno: des,
+    observaciones: notasExtra || null,
+    estado:'confirmada',
+    estado_pago:'pendiente'
+  };
+  const {error:eR} = await db.from('reservas').insert(reservaData);
+  if(eR){err.textContent='Error al crear reserva: '+eR.message;err.style.display='block';return;}
+  if(promoData) await db.from('codigos_promo').update({usos_actuales:promoData.usos_actuales+1}).eq('id',promoData.id);
+  const habitacionText = habitaciones.map(h=>`#${h.numero} (${cap(h.tipo)})`).join(', ');
+  const datosEmail={email_cliente:email,nombre_cliente:`${nom} ${ape}`,habitacion:habitacionText,
+    fecha_entrada:document.getElementById('r_ent').value,fecha_salida:document.getElementById('r_sal').value,
+    total:`$${total.toLocaleString('es-CO')} COP`,reserva_id:'',documento:doc,telefono:tel,canal:cap(canal)};
+  if(email) enviarConfirmacionCliente(datosEmail);
+  const {data:staff}=await db.from('usuarios').select('nombre,email').in('rol',['admin','recepcionista']).eq('activo',true);
+  if(staff?.length) enviarNotificacionHotel(datosEmail,staff);
+  ok.textContent=`✅ Reserva confirmada. Código ${reservaData.codigo}. Total: $${total.toLocaleString('es-CO')} COP.`;
+  ok.style.display='block';
+  ['r_nom','r_ape','r_doc','r_tel','r_email','r_emp','r_obs','r_promo'].forEach(id=>document.getElementById(id).value='');
+  sel.value='';document.getElementById('r_des').checked=false;
+  document.getElementById('r_resumen').style.display='none';document.getElementById('r_promo_msg').style.display='none';
+  cntVals.adultos=1;cntVals.ninos=0;cntVals.bebes=0;document.getElementById('cnt_adultos').textContent='1';document.getElementById('cnt_ninos').textContent='0';document.getElementById('cnt_bebes').textContent='0';
+  capMaxHab=10;actualizarBotonesCapacidad();
+  if(fpEnt)fpEnt.clear();if(fpSal)fpSal.clear();
+  buscarHabsDisponibles();
+}
+
+// ── RESERVAS ──
+async function cargarReservas(){
+  const estado=document.getElementById('filtroRes').value;
+  const search=document.getElementById('searchReserva')?.value.trim()||'';
+  let q=db.from('reservas').select('*,habitaciones(numero,tipo),huespedes(nombre,apellido,documento,telefono,email)').order('created_at',{ascending:false}).limit(100);
+  if(estado)q=q.eq('estado',estado);
+  if(search){
+    const safe=search.replace(/'/g,"''");
+    if(/^[0-9]+$/.test(safe)) q=q.or(`id.eq.${safe},codigo.ilike.%${safe}%`);
+    else q=q.or(`codigo.ilike.%${safe}%,huespedes.nombre.ilike.%${safe}%`);
+  }
+  const {data}=await q;
+  const el=document.getElementById('tablaRes');
+  if(!el)return;
+  if(!data?.length){
+    el.innerHTML='<div style="padding:36px;text-align:center;"><div style="font-size:32px;margin-bottom:8px;">📭</div><div style="font-size:13px;color:#94A3B8;">Sin reservas para mostrar.</div></div>';
+    return;
+  }
+  const etColor={
+    confirmada:{bg:'#ECFDF5',color:'#065F46',dot:'#059669',label:'Confirmada'},
+    checkin:   {bg:'#EEF2FF',color:'#3730A3',dot:'#6366F1',label:'En hotel'},
+    checkout:  {bg:'#F1F5F9',color:'#475569',dot:'#94A3B8',label:'Completada'},
+    cancelada: {bg:'#FEF2F2',color:'#991B1B',dot:'#DC2626',label:'Cancelada'},
+    pendiente: {bg:'#FFFBEB',color:'#78350F',dot:'#D97706',label:'Pendiente'},
+    no_show:  {bg:'#F5F3FF',color:'#5B21B6',dot:'#7C3AED',label:'No Show'}
+  };
+  const pagoColor={
+    pagado:   {bg:'#ECFDF5',color:'#065F46',ico:'✓'},
+    parcial:  {bg:'#EFF6FF',color:'#1E40AF',ico:'◑'},
+    pendiente:{bg:'#FFFBEB',color:'#92400E',ico:'⏳'}
+  };
+  el.innerHTML = data.map(r=>{
+    const habitaciones = Array.isArray(r.habitaciones_detalle)
+      ? r.habitaciones_detalle
+      : (r.habitaciones_detalle ? (() => { try{return JSON.parse(r.habitaciones_detalle);}catch(e){return null;} })() : null);
+    const habText = habitaciones?.length
+      ? habitaciones.map(h=>`#${h.numero}`).join(' · ')
+      : (r.habitaciones?.numero ? `#${r.habitaciones.numero}` : '—');
+    const noches = Math.max(0,Math.ceil((parseISOToLocalDate(r.fecha_salida)-parseISOToLocalDate(r.fecha_entrada))/864e5));
+    const ec = etColor[r.estado]||etColor.pendiente;
+    const pc = pagoColor[r.estado_pago||'pendiente'];
+    const nombre = `${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''}`.trim()||'—';
+    const tel = r.huespedes?.telefono||'';
+    const doc = r.huespedes?.documento||'';
+    return `<div onclick="verRes(${r.id})" style="display:flex;align-items:center;padding:13px 18px;border-bottom:1px solid #F8FAFC;cursor:pointer;transition:background .12s;gap:0;" onmouseover="this.style.background='#FAFBFF'" onmouseout="this.style.background='white'">
+      <div style="flex-shrink:0;width:34px;height:34px;border-radius:9px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#475569;margin-right:12px;">${r.id}</div>
+      <div style="flex:1.8;min-width:0;margin-right:10px;">
+        <div style="font-size:13px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nombre}</div>
+        <div style="font-size:11.5px;color:#94A3B8;margin-top:2px;">${doc}${tel?` · ${tel}`:''}</div>
+      </div>
+      <div style="flex:1;min-width:0;margin-right:10px;">
+        <div style="font-size:12.5px;font-weight:500;color:#334155;">${habText}</div>
+        <div style="font-size:11.5px;color:#94A3B8;margin-top:2px;">${r.codigo||'—'}</div>
+      </div>
+      <div style="flex:1.1;min-width:0;margin-right:10px;">
+        <div style="font-size:12.5px;color:#334155;font-weight:500;">${ff(r.fecha_entrada)} → ${ff(r.fecha_salida)}</div>
+        <div style="font-size:11.5px;color:#94A3B8;margin-top:2px;">${noches} noche${noches!==1?'s':''}</div>
+      </div>
+      <div style="flex-shrink:0;margin-right:8px;">
+        <span style="display:inline-flex;align-items:center;gap:5px;background:${ec.bg};color:${ec.color};border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:500;white-space:nowrap;">
+          <span style="width:6px;height:6px;border-radius:50%;background:${ec.dot};flex-shrink:0;display:inline-block;"></span>${ec.label}
+        </span>
+      </div>
+      <div style="flex-shrink:0;margin-right:8px;">
+        <span style="display:inline-flex;align-items:center;gap:4px;background:${pc.bg};color:${pc.color};border-radius:20px;padding:3px 9px;font-size:11px;font-weight:500;white-space:nowrap;">
+          ${pc.ico} ${r.estado_pago==='pagado'?'Pagado':r.estado_pago==='parcial'?'Parcial':'Pendiente'}
+        </span>
+      </div>
+      <div style="flex-shrink:0;text-align:right;min-width:85px;">
+        <div style="font-size:13px;font-weight:600;color:#0F172A;">$${Number(r.total||0).toLocaleString('es-CO')}</div>
+        <div style="font-size:10.5px;color:#94A3B8;margin-top:1px;">COP</div>
+      </div>
+      <div style="flex-shrink:0;margin-left:10px;color:#CBD5E1;font-size:16px;">›</div>
+    </div>`;
+  }).join('');
+}
+
+async function verRes(id){
+  const {data:r}=await db.from('reservas').select('*,habitaciones(numero,tipo),huespedes(nombre,apellido,documento,telefono,email,empresa)').eq('id',id).single();
+  if(!r)return;
+  const noches=Math.max(1,Math.ceil((parseISOToLocalDate(r.fecha_salida)-parseISOToLocalDate(r.fecha_entrada))/864e5));
+  const habitaciones = (() => {
+    try { return Array.isArray(r.habitaciones_detalle) ? r.habitaciones_detalle : (r.habitaciones_detalle ? JSON.parse(r.habitaciones_detalle) : null); }
+    catch(err){ return null; }
+  })();
+  const habitacionesTxt = habitaciones?.length ? habitaciones.map(h=>`#${h.numero} (${cap(h.tipo)})`).join(', ') : `#${r.habitaciones?.numero||'-'} (${cap(r.habitaciones?.tipo)})`;
+  document.getElementById('mResId').textContent='#'+r.id;
+  document.getElementById('mResBody').innerHTML=`
+    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px;margin-bottom:14px;">
+      <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;margin-bottom:8px;">Huésped</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px;">
+        <div><strong>Nombre:</strong> ${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''}</div>
+        <div><strong>Documento:</strong> ${r.huespedes?.documento||'—'}</div>
+        <div><strong>Teléfono:</strong> ${r.huespedes?.telefono||'—'}</div>
+        <div><strong>Email:</strong> ${r.huespedes?.email||'—'}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;margin-bottom:14px;">
+      <div><strong>Código reserva:</strong> ${r.codigo||'—'}</div>
+      <div><strong>Canal:</strong> ${cap(r.canal)}</div>
+      <div><strong>Habitación(es):</strong> ${habitacionesTxt}</div>
+      <div><strong>Entrada:</strong> ${ff(r.fecha_entrada)}</div>
+      <div><strong>Salida:</strong> ${ff(r.fecha_salida)} (${noches} noches)</div>
+      <div><strong>Personas:</strong> ${r.numero_personas}</div>
+      <div><strong>Estado pago:</strong> <span class="badge-pago bp-${r.estado_pago||'pendiente'}">${r.estado_pago==='pagado'?'✓ Pagado':r.estado_pago==='parcial'?'◑ Parcial':'⏳ Pendiente'}</span></div>
+      <div><strong>Total:</strong> <span style="font-size:16px;font-weight:700;">$${Number(r.total||0).toLocaleString('es-CO')}</span></div>
+      <div><strong>Saldo:</strong> <span style="color:${(r.saldo_pendiente||0)>0?'#DC2626':'#059669'};font-weight:600;">$${Number(r.saldo_pendiente||0).toLocaleString('es-CO')}</span></div>
+    </div>
+    ${r.observaciones?`<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px;font-size:13px;margin-bottom:14px;"><strong>Obs:</strong> ${r.observaciones}</div>`:''}
+    <div id="res_historial" style="margin:12px 0;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+      <button class="btn btn-out" onclick="document.getElementById('mRes').style.display='none'">Cerrar</button>
+      ${r.estado==='confirmada'?`<button class="btn btn-ok btn-sm" onclick="ci(${r.id})">✅ Check-in</button>`:''}${r.estado==='confirmada'&&r.fecha_entrada<=todayStr?`<button class="btn btn-warn btn-sm" onclick="noShow(${r.id})" style="background:#F5F3FF;color:#5B21B6;border:1px solid #DDD6FE;">👻 No Show</button>`:''}
+      ${r.estado==='checkin'?`<button class="btn btn-warn btn-sm" onclick="co(${r.id})">🚪 Check-out</button>`:''}
+      ${r.estado==='confirmada'?`<button class="btn btn-del btn-sm" onclick="cancelarRes(${r.id})">❌ Cancelar</button>`:''}
+      ${r.estado==='confirmada'?`<button class="btn btn-sm" style="background:#F5F3FF;color:#5B21B6;border:1px solid #DDD6FE;" onclick="noShow(${r.id})">👻 No Show</button>`:''}
+      <button class="btn btn-del btn-sm" onclick="pedirEliminarReservaRec(${r.id})">🗑 Eliminar</button>
+    </div>`;
+  cargarHistorialRes(r.id);
+  document.getElementById('mRes').style.display='flex';
+}
+
+async function ci(id){
+  await db.from('reservas').update({estado:'checkin'}).eq('id',id);
+  await setReservaHabitacionesEstado(id,'ocupada');
+  await db.from('historial_reservas').insert({reserva_id:id,usuario_nombre:yo?.nombre||'Recepción',tipo:'checkin',descripcion:'Check-in realizado. Habitación(es) marcadas como ocupadas.'});
+  document.getElementById('mRes').style.display='none';cargarReservas();
+}
+async function co(id){
+  await db.from('reservas').update({estado:'checkout'}).eq('id',id);
+  await setReservaHabitacionesEstado(id,'limpieza');
+  await db.from('historial_reservas').insert({reserva_id:id,usuario_nombre:yo?.nombre||'Recepción',tipo:'checkout',descripcion:'Check-out realizado. Habitación(es) puestas en limpieza.'});
+  document.getElementById('mRes').style.display='none';cargarReservas();
+}
+
+async function noShow(id){
+  if(!confirm('¿Marcar esta reserva como No Show?\nEl huésped no se presentó al hotel.'))return;
+  await db.from('reservas').update({estado:'no_show'}).eq('id',id);
+  await setReservaHabitacionesEstado(id,'disponible');
+  await db.from('historial_reservas').insert({
+    reserva_id: id,
+    usuario_nombre: yo?.nombre||'Recepción',
+    tipo: 'no_show',
+    descripcion: 'Reserva marcada como No Show. El huésped no se presentó. Habitación(es) liberadas.'
+  });
+  document.getElementById('mRes').style.display='none';
+  cargarReservas();
+  cargarCheckin();
+}
+
+async function pedirEliminarReservaRec(id){
+  if(!confirm('¿Eliminar permanentemente la reserva #' + id + '?\nSe eliminarán también los pagos e historial asociados.'))return;
+  // Liberar habitaciones si estaba en checkin
+  const {data:res} = await db.from('reservas').select('habitacion_id,habitaciones_ids,estado').eq('id',id).maybeSingle();
+  if(res?.estado === 'checkin') await setReservaHabitacionesEstado(id,'limpieza');
+  else if(res?.estado === 'confirmada' || res?.estado === 'no_show') await setReservaHabitacionesEstado(id,'disponible');
+  // Eliminar pagos e historial primero
+  await db.from('pagos').delete().eq('reserva_id', id);
+  await db.from('historial_reservas').delete().eq('reserva_id', id);
+  // Eliminar reserva
+  await db.from('reservas').delete().eq('id', id);
+  document.getElementById('mRes').style.display='none';
+  cargarReservas();
+  cargarCheckin();
+  cargarPagos();
+}
+
+async function cancelarRes(id){
+  if(!confirm('¿Cancelar esta reserva?'))return;
+  await db.from('reservas').update({estado:'cancelada'}).eq('id',id);
+  await setReservaHabitacionesEstado(id,'disponible');
+  await db.from('historial_reservas').insert({reserva_id:id,usuario_nombre:yo?.nombre||'Recepción',tipo:'cancelacion_cliente',descripcion:'Reserva cancelada desde recepción.'});
+  document.getElementById('mRes').style.display='none';
+  cargarReservas();
+  cargarCheckin();
+  cargarPagos();
+  cargarReservasPendientes();
+}
+
+// ── CHECK-IN/OUT ──
+async function cargarCheckin(){
+  const [{data:ll},{data:sa}]=await Promise.all([
+    db.from('reservas').select('*,habitaciones(numero),huespedes(nombre,apellido)').eq('fecha_entrada',todayStr).eq('estado','confirmada'),
+    db.from('reservas').select('*,habitaciones(numero),huespedes(nombre,apellido)').eq('fecha_salida',todayStr).eq('estado','checkin')
+  ]);
+  const row=(r,esL)=>`<div style="padding:14px 18px;border-bottom:1px solid #F1F5F9;">
+    <div style="font-weight:600;font-size:14px;">${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''}</div>
+    <div style="font-size:12.5px;color:#94A3B8;margin:3px 0 8px;">${parseReservaHabitaciones(r)?.length ? parseReservaHabitaciones(r).map(h=>`#${h.numero}`).join(', ') : `#${r.habitaciones?.numero||'-'}`} · $${Number(r.total||0).toLocaleString('es-CO')}</div>
+    ${esL?`<button class="btn btn-ok btn-sm" onclick="ci(${r.id});cargarCheckin()">✅ Check-in</button>`:`<button class="btn btn-warn btn-sm" onclick="co(${r.id});cargarCheckin()">🚪 Check-out</button>`}
+  </div>`;
+  document.getElementById('llegadas').innerHTML=ll?.length?ll.map(r=>row(r,true)).join(''):'<div style="padding:14px 18px;font-size:13px;color:#94A3B8;">Ninguna para hoy.</div>';
+  document.getElementById('salidas').innerHTML=sa?.length?sa.map(r=>row(r,false)).join(''):'<div style="padding:14px 18px;font-size:13px;color:#94A3B8;">Ninguna para hoy.</div>';
+}
+
+// ── PAGOS ──
+async function cargarReservasPendientes(){
+  const sel=document.getElementById('p_sel');
+  const info=document.getElementById('p_info');
+  const monto=document.getElementById('p_monto');
+  const valorActual=sel?.value||'';
+
+  const {data,error}=await db
+    .from('reservas')
+    .select('*,huespedes(nombre,apellido),habitaciones(numero)')
+    .gt('saldo_pendiente',0)
+    .in('estado',['confirmada','checkin'])
+    .order('created_at',{ascending:false});
+
+  if(error){
+    if(sel) sel.innerHTML='<option value="">-- Error al cargar --</option>';
+    if(info) info.style.display='none';
+    if(monto) monto.value='';
+    return;
+  }
+
+  if(!sel) return;
+
+  sel.innerHTML='<option value="">-- Seleccionar --</option>';
+
+  (data||[]).forEach(r=>{
+    const habitaciones = parseReservaHabitaciones(r);
+    const habText = habitaciones?.length ? habitaciones.map(h=>`#${h.numero}`).join(', ') : `#${r.habitaciones?.numero||'-'}`;
+    const opt=document.createElement('option');
+    opt.value=r.id;
+    opt.dataset.saldo=r.saldo_pendiente;
+    opt.dataset.huesped=`${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''}`.trim();
+    opt.dataset.hab=habText;
+    opt.textContent=`#${r.id} — ${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''} — Hab. ${habText} — Saldo: $${Number(r.saldo_pendiente).toLocaleString('es-CO')}`;
+    sel.appendChild(opt);
+  });
+
+  const sigueExistiendo = valorActual && (data||[]).some(r => String(r.id) === String(valorActual));
+
+  if(sigueExistiendo){
+    sel.value = valorActual;
+    seleccionarRes();
+  }else{
+    sel.value='';
+    if(info){
+      info.style.display='none';
+      info.innerHTML='';
+    }
+    if(monto) monto.value='';
+  }
+}
+function seleccionarRes(){
+  const sel=document.getElementById('p_sel'),opt=sel.selectedOptions[0],info=document.getElementById('p_info');
+  if(!sel.value){info.style.display='none';document.getElementById('p_monto').value='';return;}
+  const saldo=parseFloat(opt.dataset.saldo||0);
+  info.style.display='block';
+  info.innerHTML=`<strong>Reserva #${sel.value}</strong><br>Huésped: ${opt.dataset.huesped}<br>Hab. #${opt.dataset.hab}<br><strong style="color:#DC2626;">Saldo: $${saldo.toLocaleString('es-CO')} COP</strong>`;
+  document.getElementById('p_monto').value=saldo;
+}
+async function registrarPago(){
+  const resId=parseInt(document.getElementById('p_sel').value),monto=parseFloat(document.getElementById('p_monto').value);
+  const metodo=document.getElementById('p_met').value,obs=document.getElementById('p_obs').value;
+  const err=document.getElementById('p_err'),ok=document.getElementById('p_ok');
+  err.style.display='none';ok.style.display='none';
+  if(!resId||!monto){err.textContent='Selecciona una reserva e ingresa el monto.';err.style.display='block';return;}
+  await db.from('pagos').insert({reserva_id:resId,monto,metodo,observaciones:obs||null,registrado_por_nombre:yo?.nombre||null});
+  const {data:res}=await db.from('reservas').select('saldo_pendiente,total').eq('id',resId).single();
+  if(res){
+    const nuevoSaldo=Math.max(0,(res.saldo_pendiente||0)-monto);
+    const estadoPago=nuevoSaldo<=0?'pagado':nuevoSaldo<res.total?'parcial':'pendiente';
+    await db.from('reservas').update({saldo_pendiente:nuevoSaldo,estado_pago:estadoPago}).eq('id',resId);
+  }
+  ok.textContent=`✅ Pago de $${monto.toLocaleString('es-CO')} registrado.`;ok.style.display='block';
+  document.getElementById('p_monto').value='';document.getElementById('p_obs').value='';
+  document.getElementById('p_sel').value='';document.getElementById('p_info').style.display='none';
+  cargarPagos();cargarReservasPendientes();
+}
+async function cargarPagos() {
+  const {data: pagos} = await db.from('pagos')
+    .select('*')
+    .order('fecha', {ascending:false})
+    .limit(20);
+
+  if (!pagos?.length) {
+    document.getElementById('tablaPagos').innerHTML='<div style="padding:14px;font-size:13px;color:#94A3B8;">Sin pagos registrados.</div>';
+    return;
+  }
+
+  // Obtener huéspedes via reservas (dos queries simples en vez de join anidado)
+  const resIds = [...new Set(pagos.map(p => p.reserva_id).filter(Boolean))];
+  let nombresMap = {};
+  if (resIds.length) {
+    const {data: reservas} = await db.from('reservas').select('id,huesped_id').in('id', resIds);
+    if (reservas?.length) {
+      const hIds = [...new Set(reservas.map(r => r.huesped_id).filter(Boolean))];
+      if (hIds.length) {
+        const {data: huespedes} = await db.from('huespedes').select('id,nombre,apellido').in('id', hIds);
+        const hMap = {};
+        (huespedes||[]).forEach(h => hMap[h.id] = h);
+        (reservas||[]).forEach(r => {
+          if (r.huesped_id && hMap[r.huesped_id]) {
+            const h = hMap[r.huesped_id];
+            nombresMap[r.id] = `${h.nombre||''} ${h.apellido||''}`.trim() || '—';
+          }
+        });
+      }
+    }
+  }
+
+  document.getElementById('tablaPagos').innerHTML = `
+    <table><thead><tr>
+      <th>#Res</th><th>Huésped</th><th>Monto</th><th>Método</th><th>Hora</th><th>Recepcionista</th>
+    </tr></thead><tbody>
+    ${pagos.map(p => {
+      const fechaObj = new Date(p.fecha);
+      const fechaStr = fechaObj.toLocaleDateString('es-CO', {day:'2-digit',month:'2-digit',year:'numeric'});
+      const horaStr = fechaObj.toLocaleTimeString('es-CO', {hour:'2-digit',minute:'2-digit'});
+      const nombreHuesped = nombresMap[p.reserva_id] || '—';
+      return `<tr>
+        <td style="font-size:12px;color:#64748B;">#${p.reserva_id}</td>
+        <td style="font-size:13px;font-weight:500;">${nombreHuesped}</td>
+        <td style="color:#059669;font-weight:600;">$${Number(p.monto).toLocaleString('es-CO')}</td>
+        <td style="font-size:13px;">${cap(p.metodo)}</td>
+        <td style="font-size:12px;color:#64748B;">${fechaStr}<br><strong>${horaStr}</strong></td>
+        <td style="font-size:12px;color:#64748B;">${p.registrado_por_nombre||'—'}</td>
+      </tr>`;
+    }).join('')}
+    </tbody></table>`;
+}
+
+async function cargarHistorialRes(reservaId) {
+  const {data} = await db.from('historial_reservas')
+    .select('*').eq('reserva_id', reservaId).order('fecha', {ascending: false});
+  const sec = document.getElementById('res_historial');
+  if (!sec) return;
+  if (!data?.length) { sec.innerHTML=''; return; }
+  const iconos = {edicion_admin:'✏️',edicion_cliente:'👤',cancelacion_cliente:'✕',checkin:'✅',checkout:'🚪',no_show:'👻'};
+  sec.innerHTML = `<div style="border-top:1px solid #E2E8F0;padding-top:12px;">
+    <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;margin-bottom:8px;">Historial de cambios</p>
+    ${data.map(h=>{
+      const f=new Date(h.fecha);
+      return `<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #F8FAFC;">
+        <span style="font-size:15px;flex-shrink:0;">${iconos[h.tipo]||'📝'}</span>
+        <div>
+          <div style="font-size:13px;">${h.descripcion}</div>
+          <div style="font-size:11.5px;color:#94A3B8;margin-top:1px;"><strong>${h.usuario_nombre}</strong> · ${f.toLocaleDateString('es-CO')} ${f.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}</div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ── GANTT RECEPCION ──
+let recGanttBase = new Date(); recGanttBase.setHours(0,0,0,0);
+let recDiaActivo = new Date();
+const REC_DIAS = 14;
+// Colores del Gantt según estado
+const ESTADO_COLORS_REC = {
+  confirmada: '#6366F1',
+  checkin   : '#059669',
+  checkout  : '#94A3B8',
+  cancelada : '#DC2626',
+  no_show   : '#7C3AED',
+  pendiente : '#D97706',
+};
+function rcColor(id, estado) {
+  return ESTADO_COLORS_REC[estado] || '#6366F1';
+}
+let _recPopup = null;
+
+function cambiarVistaRec(v) {
+  document.getElementById('recVistaGantt').style.display = v==='gantt'?'block':'none';
+  document.getElementById('recVistaLista').style.display = v==='lista'?'block':'none';
+  document.getElementById('rBtnGantt').style.cssText = v==='gantt'?'background:#0F172A;color:white;':'';
+  document.getElementById('rBtnGantt').className = v==='gantt'?'btn btn-sm':'btn btn-out btn-sm';
+  document.getElementById('rBtnLista').style.cssText = v==='lista'?'background:#0F172A;color:white;':'';
+  document.getElementById('rBtnLista').className = v==='lista'?'btn btn-sm':'btn btn-out btn-sm';
+  if(v==='lista') cargarReservas();
+}
+
+function navRec(d) {
+  if (d === 0) {
+    recGanttBase = new Date();
+    recGanttBase.setHours(0, 0, 0, 0);
+  } else {
+    const nuevaBase = new Date(recGanttBase);
+    nuevaBase.setHours(0, 0, 0, 0);
+    nuevaBase.setDate(nuevaBase.getDate() + d);
+    recGanttBase = nuevaBase;
+  }
+  renderRecGantt();
+}
+
+function baseDentroDelRango() {
+  const d = new Date(recDiaActivo || recGanttBase || new Date());
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+async function initRecGantt() {
+  await new Promise(r => setTimeout(r, 50));
+  await renderRecGantt();
+  cargarRecDia(baseDentroDelRango());
+}
+
+async function renderRecGantt() {
+  const grid = document.getElementById('recGanttGrid');
+  const rango = document.getElementById('recFechaRango');
+  if (!grid) return;
+
+  grid.innerHTML = '<div style="padding:30px;text-align:center;color:#94A3B8;font-size:13px;">⏳ Cargando calendario...</div>';
+
+  try {
+    const base = new Date(recGanttBase);
+    base.setHours(0, 0, 0, 0);
+
+    const dias = Array.from({ length: REC_DIAS }, (_, i) => {
+      const d = new Date(base);
+      d.setDate(base.getDate() + i);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    });
+
+    const iniStr = toLocalDateString(dias[0]);
+    const finStr = toLocalDateString(dias[dias.length - 1]);
+
+    if (rango) {
+      rango.textContent =
+        `${dias[0].toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })} — ` +
+        `${dias[dias.length - 1].toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    }
+
+    const [{ data: habs, error: eH }, { data: reservas, error: eR }] = await Promise.all([
+      db.from('habitaciones').select('id,numero,tipo,estado').order('tipo').order('numero'),
+      db.from('reservas')
+        .select('id,habitacion_id,habitaciones_ids,fecha_entrada,fecha_salida,estado,huespedes(nombre,apellido,documento,telefono)')
+        .in('estado', ['confirmada', 'checkin'])
+        .lte('fecha_entrada', finStr)
+        .gt('fecha_salida', iniStr)
+    ]);
+
+    if (eH) throw eH;
+    if (eR) throw eR;
+
+    if (!habs?.length) {
+      grid.innerHTML = '<div style="padding:20px;text-align:center;color:#94A3B8;">Sin habitaciones registradas.</div>';
+      return;
+    }
+
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+
+    const grupos = {};
+    habs.forEach(h => {
+      if (!grupos[h.tipo]) grupos[h.tipo] = [];
+      grupos[h.tipo].push(h);
+    });
+
+    let html = '<table class="cal-table"><thead><tr><th class="cal-hab-header">Habitación</th>';
+
+    dias.forEach(d => {
+      const esHoy = d.getTime() === hoy.getTime();
+      html += `<th class="cal-dia-header${esHoy ? ' hoy' : ''}" onclick="clickRecDia('${toLocalDateString(d)}')" style="cursor:pointer;min-width:44px;">
+        <div style="font-size:10px;">${d.toLocaleDateString('es-CO', { weekday: 'short' })}</div>
+        <div style="font-size:13px;font-weight:700;">${d.getDate()}</div>
+        <div style="font-size:9px;color:#94A3B8;">${d.toLocaleDateString('es-CO', { month: 'short' })}</div>
+      </th>`;
+    });
+
+    html += '</tr></thead><tbody>';
+
+    Object.entries(grupos).forEach(([tipo, habitaciones]) => {
+      html += `<tr><td colspan="${REC_DIAS + 1}" style="background:#F8FAFC;padding:4px 10px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#94A3B8;border-bottom:1px solid #E2E8F0;">${cap(tipo)}</td></tr>`;
+
+      habitaciones.forEach(h => {
+        html += `<tr><td class="cal-hab"><strong>#${h.numero}</strong><br><span style="font-size:9px;color:#94A3B8;">${cap(h.tipo)}</span></td>`;
+
+        dias.forEach((d, i) => {
+          const dStr = toLocalDateString(d);
+          const esHoy = d.getTime() === hoy.getTime();
+
+          const reservasHab = (reservas || []).filter(r => {
+            const ids = [];
+            if (Array.isArray(r.habitaciones_ids)) ids.push(...r.habitaciones_ids.map(Number));
+            else if (r.habitaciones_ids) {
+              try { ids.push(...JSON.parse(r.habitaciones_ids).map(Number)); } catch (e) {}
+            }
+            if (!ids.length && r.habitacion_id) ids.push(Number(r.habitacion_id));
+            if (!ids.includes(Number(h.id))) return false;
+
+            const entrada = parseISOToLocalDate(r.fecha_entrada);
+            const salida = parseISOToLocalDate(r.fecha_salida);
+            const actual = parseISOToLocalDate(dStr);
+            if (!entrada || !salida || !actual) return false;
+
+            return actual >= entrada && actual < salida;
+          });
+
+          const res = reservasHab[0];
+          const esPrimero = res && parseISOToLocalDate(res.fecha_entrada)?.getTime() === d.getTime();
+          const color = res ? rcColor(res.id, res.estado) : null;
+          const nombre = res?.huespedes
+            ? `${res.huespedes.nombre || ''} ${((res.huespedes.apellido || '').charAt(0))}.`.trim()
+            : '';
+
+          html += `<td class="cal-dia" style="${esHoy ? 'background:#F5F3FF;' : ''}${res && !esPrimero ? `background:${color}12;` : ''}" onclick="clickRecDia('${dStr}')">`;
+
+          if (res && esPrimero) {
+            const entrada = parseISOToLocalDate(res.fecha_entrada);
+            const salida = parseISOToLocalDate(res.fecha_salida);
+
+            const overlapStart = entrada > dias[0] ? entrada : dias[0];
+            const ultimoDiaMasUno = new Date(dias[dias.length - 1]);
+            ultimoDiaMasUno.setDate(ultimoDiaMasUno.getDate() + 1);
+            const overlapEnd = salida < ultimoDiaMasUno ? salida : ultimoDiaMasUno;
+
+            const startIdx = Math.max(0, Math.floor((overlapStart - dias[0]) / 86400000));
+            const endIdxExclusive = Math.min(REC_DIAS, Math.ceil((overlapEnd - dias[0]) / 86400000));
+            const span = Math.max(1, endIdxExclusive - startIdx);
+
+            if (i === startIdx) {
+              html += `<div class="cal-bar" style="background:${color};width:calc(${span * 100}% + ${(span - 1) * 2}px);"
+                onmouseenter="showRecPopup(event,${res.id})"
+                onclick="event.stopPropagation();showRecPopup(event,${res.id})">${nombre || 'Res.'}</div>`;
+            }
+          }
+
+          html += '</td>';
+        });
+
+        html += '</tr>';
+      });
+    });
+
+    html += '</tbody></table>';
+    grid.innerHTML = html;
+  } catch (err) {
+    console.error('Error Gantt recepcion:', err);
+    const grid2 = document.getElementById('recGanttGrid');
+    if (grid2) grid2.innerHTML = '<div style="padding:20px;text-align:center;color:#DC2626;font-size:13px;">Error al cargar el calendario. Recarga la página.</div>';
+  }
+}
+
+function clickRecDia(fechaStr) {
+  recDiaActivo=new Date(fechaStr+'T12:00:00');
+  cargarRecDia(recDiaActivo);
+}
+
+async function cargarRecDia(fecha) {
+  try {
+    const fStr=toLocalDateString(fecha);
+    const lbl=fecha.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+    document.querySelectorAll('#recDiaLbl,#recDiaLbl2').forEach(el=>el&&(el.textContent=lbl));
+
+    const elL = document.getElementById('recLlegadas');
+    const elS = document.getElementById('recSalidas');
+    if(elL) elL.innerHTML='<div style="padding:10px;text-align:center;color:#94A3B8;font-size:13px;">Cargando...</div>';
+    if(elS) elS.innerHTML='<div style="padding:10px;text-align:center;color:#94A3B8;font-size:13px;">Cargando...</div>';
+
+    const [{data:ll},{data:sa}]=await Promise.all([
+      db.from('reservas').select('*,habitaciones(numero),huespedes(nombre,apellido,documento,telefono)').eq('fecha_entrada',fStr).in('estado',['confirmada','checkin']),
+      db.from('reservas').select('*,habitaciones(numero),huespedes(nombre,apellido)').eq('fecha_salida',fStr).eq('estado','checkin')
+    ]);
+
+    const row=(r,esL)=>{
+      const habitaciones = parseReservaHabitaciones(r) || [];
+      const habText = habitaciones.length ? habitaciones.map(h=>`#${h.numero}`).join(', ') : `#${r.habitaciones?.numero||'-'}`;
+      return `<div style="padding:11px 16px;border-bottom:1px solid #F8FAFC;display:flex;align-items:center;gap:10px;">
+        <div style="flex:1;">
+          <div style="font-weight:600;font-size:13.5px;">${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''}</div>
+          <div style="font-size:12px;color:#94A3B8;">${habText}</div>
+          ${esL?`<div style="font-size:12px;color:#64748B;">${r.huespedes?.documento||'—'} · ${r.huespedes?.telefono||'—'}</div>`:''}
+        </div>
+        <div style="display:flex;gap:5px;">
+          ${esL?`<button class="btn btn-ok btn-sm" onclick="ci(${r.id});renderRecGantt();cargarRecDia(recDiaActivo)">✅ Check-in</button>`:`<button class="btn btn-warn btn-sm" onclick="co(${r.id});renderRecGantt();cargarRecDia(recDiaActivo)">🚪 Check-out</button>`}
+          <button class="btn btn-out btn-sm" onclick="verRes(${r.id})">Ver</button>
+        </div>
+      </div>`;
+    };
+
+    const empty=`<div style="padding:14px 16px;font-size:13px;color:#94A3B8;">Ninguna para este día.</div>`;
+    if(elL) elL.innerHTML=ll?.length?ll.map(r=>row(r,true)).join(''):empty;
+    if(elS) elS.innerHTML=sa?.length?sa.map(r=>row(r,false)).join(''):empty;
+  } catch(err) {
+    console.error('Error cargarRecDia:', err);
+  }
+}
+
+async function showRecPopup(e, resId) {
+  if(_recPopup){_recPopup.remove();_recPopup=null;}
+  const {data:r}=await db.from('reservas').select('*,habitaciones(numero,tipo),huespedes(nombre,apellido,documento,telefono)').eq('id',resId).single();
+  if(!r)return;
+  const n=Math.max(1,Math.ceil((parseISOToLocalDate(r.fecha_salida)-parseISOToLocalDate(r.fecha_entrada))/864e5));
+  const pop=document.createElement('div');
+  pop.className='cal-popup';
+  pop.innerHTML=`
+    <h4>${r.huespedes?.nombre||''} ${r.huespedes?.apellido||''}</h4>
+    <div class="cp-row"><span class="cp-label">Reserva</span><strong>#${r.id}</strong></div>
+    <div class="cp-row"><span class="cp-label">Habitación(es)</span><strong>${parseReservaHabitaciones(r)?.length ? parseReservaHabitaciones(r).map(h=>`#${h.numero}`).join(', ') : `#${r.habitaciones?.numero||'-'}`}</strong></div>
+    <div class="cp-row"><span class="cp-label">Entrada</span><strong>${ff(r.fecha_entrada)}</strong></div>
+    <div class="cp-row"><span class="cp-label">Salida</span><strong>${ff(r.fecha_salida)} · ${n} noches</strong></div>
+    <div class="cp-row"><span class="cp-label">Personas</span><strong>${r.numero_personas}</strong></div>
+    <div class="cp-row"><span class="cp-label">Total</span><strong style="color:#34D399;">$${Number(r.total||0).toLocaleString('es-CO')}</strong></div>
+    <div class="cp-row"><span class="cp-label">Saldo</span><strong style="color:${(r.saldo_pendiente||0)>0?'#FCA5A5':'#34D399'};">$${Number(r.saldo_pendiente||0).toLocaleString('es-CO')}</strong></div>
+    <div class="cp-row"><span class="cp-label">Doc.</span><span>${r.huespedes?.documento||'—'}</span></div>
+    <div class="cp-row"><span class="cp-label">Tel.</span><span>${r.huespedes?.telefono||'—'}</span></div>
+    <div style="display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;">
+      ${r.estado==='confirmada'?`<button class="btn btn-ok btn-sm" style="font-size:11px;" onclick="ci(${r.id});hideRecPopup();renderRecGantt()">✅ Check-in</button>`:''}
+      ${r.estado==='checkin'?`<button class="btn btn-warn btn-sm" style="font-size:11px;" onclick="co(${r.id});hideRecPopup();renderRecGantt()">🚪 Check-out</button>`:''}
+      <button class="btn btn-out btn-sm" style="font-size:11px;" onclick="verRes(${r.id});hideRecPopup()">Ver detalle</button>
+      <button onclick="hideRecPopup()" style="background:transparent;color:rgba(255,255,255,.4);border:none;cursor:pointer;font-size:11px;">✕</button>
+    </div>`;
+  document.body.appendChild(pop);
+  _recPopup=pop;
+  if (window.innerWidth <= 768) {
+    pop.style.left=''; pop.style.top=''; pop.style.right=''; pop.style.bottom='';
+  } else {
+    const rect=e.target.getBoundingClientRect();
+    const pw=250;
+    let left=rect.right+8, top=rect.top-10;
+    if(left+pw>window.innerWidth-10) left=rect.left-pw-8;
+    if(top+pop.offsetHeight>window.innerHeight-10) top=window.innerHeight-pop.offsetHeight-10;
+    pop.style.left=Math.max(10,left)+'px'; pop.style.top=Math.max(10,top)+'px';
+  }
+  setTimeout(()=>{
+    function clickFuera(e){ if(!pop.contains(e.target)){hideRecPopup();document.removeEventListener('click',clickFuera);} }
+    document.addEventListener('click', clickFuera);
+  }, 100);
+}
+function hideRecPopup(){if(_recPopup){_recPopup.remove();_recPopup=null;}}
+
+function moveSl(id, dir) {
+  const car = document.getElementById(id);
+  if (!car) return;
+  const total = parseInt(car.dataset.total);
+  let idx = (parseInt(car.dataset.idx) + dir + total) % total;
+  car.dataset.idx = idx;
+  car.querySelector('.carousel-slides').style.transform = `translateX(-${idx*100}%)`;
+}
+
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):'';}
+function ff(f){if(!f)return'-';const[y,m,d]=f.split('-');return`${d}/${m}/${y}`;}
+
+document.getElementById('mRes').addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
+
+initCals();
+
+document.addEventListener('keydown', e => { if(e.key==='Escape' && _recPopup){_recPopup.remove();_recPopup=null;} });
+
+(function restoreRecTab() {
+  const saved = localStorage.getItem('recTab');
+  if (saved && saved !== 'habitaciones') {
+    const navBtn = Array.from(document.querySelectorAll('.nav-item')).find(b =>
+      b.getAttribute('onclick')?.includes("tab('" + saved + "'")
+    );
+    if (navBtn) { navBtn.click(); return; }
+  }
+  cargarHabs();
+})();
+
+// ── SIDEBAR MÓVIL ──
+function toggleSidebar() {
+  document.querySelector('.sidebar')?.classList.toggle('open');
+  document.getElementById('sidebarOverlay')?.classList.toggle('open');
+}
+function closeSidebar() {
+  document.querySelector('.sidebar')?.classList.remove('open');
+  document.getElementById('sidebarOverlay')?.classList.remove('open');
+}
+function checkMobile() {
+  const btn = document.getElementById('hamburgerBtn');
+  if (btn) btn.style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+}
+window.addEventListener('resize', checkMobile);
+document.addEventListener('DOMContentLoaded', checkMobile);
+checkMobile();
+</script>
+
+<!-- Overlay y hamburguesa para móvil -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">☰</button>
+
+</body>
+</html>
